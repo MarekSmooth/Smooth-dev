@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
-import { SERVICE_PAGES, findServicePage, type ServicePage } from '../data/servicePages';
+import { SERVICE_PAGES, PRICE_DISCLAIMER, findServicePage, type ServicePage } from '../data/servicePages';
 import { hardwareServices } from '../data/services';
 import NotFoundPage from './NotFoundPage';
 
@@ -100,19 +100,29 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
         </div>
 
         {page.priceList && (
-          <div className={`${CARD} mb-4`}>
+          <div className={`${CARD} mb-14`}>
             <h2 className={H2}>{page.getTitle}</h2>
             <PriceList />
+            <div className="mt-5 pt-4 border-t border-white/[0.07] space-y-1.5 text-sm text-gray-400 leading-relaxed">
+              <p>{page.priceNote}</p>
+              <p>{PRICE_DISCLAIMER}</p>
+            </div>
           </div>
         )}
 
-        <div className={`${CARD} mb-14 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8`}>
-          <div className="flex-shrink-0">
-            <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">Cena</p>
-            <p className="text-2xl font-bold text-white font-display">{page.price}</p>
+        {/* IT servis has its prices in the list above, so no separate price card. */}
+        {!page.priceList && (
+          <div className={`${CARD} mb-14 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8`}>
+            <div className="flex-shrink-0">
+              <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">Cena</p>
+              <p className="text-2xl font-bold text-white font-display">{page.price}</p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-gray-300 leading-relaxed">{page.priceNote}</p>
+              <p className="text-sm text-gray-400 leading-relaxed">{PRICE_DISCLAIMER}</p>
+            </div>
           </div>
-          <p className="text-gray-300 leading-relaxed">{page.priceNote}</p>
-        </div>
+        )}
 
         {!page.priceList && (
           <div className="mb-14">

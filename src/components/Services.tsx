@@ -5,7 +5,7 @@ import { ArrowRight, Layers, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
 import { softwareServices, hardwareServices, type ServiceItem } from '../data/services';
-import { SERVICE_PAGES } from '../data/servicePages';
+import { SERVICE_PAGES, PRICE_DISCLAIMER } from '../data/servicePages';
 
 // Software cards link to their own landing page (/sluzby/<slug>); /sluzby is the hub.
 const detailPathFor = (id: string) => SERVICE_PAGES.find((p) => p.contactService === id && !p.priceList)?.path;
@@ -204,6 +204,8 @@ const Services: React.FC = () => {
             </div>
           </section>
         )}
+
+        <p className="text-sm text-gray-400 leading-relaxed text-center max-w-2xl mx-auto mb-8">{PRICE_DISCLAIMER}</p>
 
         {/* CTA */}
         <m.div

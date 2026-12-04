@@ -4,7 +4,7 @@ const texts: Record<string, string> = {
   'nav.home': 'Domů',
   'nav.services': 'Služby',
   'nav.about': 'O nás',
-  'nav.made': 'Made by Smooth',
+  'nav.made': 'Realizace',
   'nav.contact': 'Kontakt',
   
   // Hero Section
@@ -194,7 +194,7 @@ const texts: Record<string, string> = {
   'process.step6.title': 'Schválení a nasazení',
   'process.step6.description': 'Po vašem schválení založím doménu a spustím web do provozu.',
   'process.step7.title': 'Zaškolení a podpora',
-  'process.step7.description': 'Ukážu vám, jak web spravovat. I po spuštění jsem k dispozici, s rychlou podporou i mimo pracovní dobu.',
+  'process.step7.description': 'Zaškolení na obsluhu (např. administrace e-shopu) je v ceně a po spuštění máte 3 měsíce podpory zdarma, s rychlou pomocí i mimo pracovní dobu.',
 
   // Homepage: Services teaser
   'home.services.title': 'Co pro vás udělám',

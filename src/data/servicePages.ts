@@ -26,6 +26,10 @@ export interface ServicePage {
 
 const base = '/sluzby';
 
+/** Shown under every price. */
+export const PRICE_DISCLAIMER =
+  'Cena za moji práci. Nezahrnuje hosting, doménu ani licence (např. tarif Shoptetu). Nejsem plátce DPH, ceny jsou konečné.';
+
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'tvorba-webu',
@@ -49,7 +53,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Rychlé načítání a technické SEO, aby vás našel Google.',
       'Vlastní správu obsahu: texty a fotky si upravíte sami.',
       'Kontaktní formulář a jasné výzvy, aby se vám zákazník mohl hned ozvat.',
-      'Zaškolení a podporu i po spuštění.',
+      'Zaškolení na obsluhu (např. administrace e-shopu) v ceně a 3 měsíce podpory zdarma po spuštění.',
     ],
     price: 'od 15 000 Kč',
     priceNote: 'Konečná cena záleží na rozsahu. Řeknu vám ji po konzultaci, která je zdarma a nezávazná.',
@@ -78,7 +82,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Napojení platebních metod.',
       'SEO nastavení, aby vás zákazníci našli na Googlu.',
       'E-shop, ve kterém se dobře nakupuje i na mobilu.',
-      'Zaškolení, jak e-shop spravovat, a podporu po spuštění.',
+      'Zaškolení na obsluhu (např. administrace e-shopu) v ceně a 3 měsíce podpory zdarma po spuštění.',
     ],
     price: 'od 30 000 Kč',
     priceNote: 'Konečná cena záleží na platformě a rozsahu. Řeknu vám ji po konzultaci, která je zdarma a nezávazná.',
@@ -106,7 +110,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Webovou aplikaci na míru, kterou otevřete v prohlížeči.',
       'Pomoc s převodem dat z vašich tabulek.',
       'Přehledy z vašich dat, které dnes skládáte ručně.',
-      'Zaškolení a podporu po spuštění.',
+      'Zaškolení na obsluhu (např. administrace e-shopu) v ceně a 3 měsíce podpory zdarma po spuštění.',
     ],
     price: 'cena dle poptávky',
     priceNote: 'Každý systém je jiný. Cenu a časový odhad vám připravím po konzultaci, která je zdarma a nezávazná.',

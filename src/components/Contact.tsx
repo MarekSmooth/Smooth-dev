@@ -6,6 +6,24 @@ import { BUSINESS } from '../data/business';
 import { submitForm } from '../lib/forms';
 import { Honeypot, PrivacyNote, inputClass, labelClass } from './FormParts';
 
+// Second line of the H1, matched to the chosen service. The prerendered page (no ?service=)
+// and any service not listed here show the universal 'co potřebujete'.
+const TITLE_BY_SERVICE: Record<string, string> = {
+  website: 'contact.title.website',
+  ecommerce: 'contact.title.ecommerce',
+  database: 'contact.title.database',
+  ai: 'contact.title.ai',
+  diagnostics: 'contact.title.hardware',
+  cleaning: 'contact.title.hardware',
+  'windows-install': 'contact.title.hardware',
+  'hardware-upgrade': 'contact.title.hardware',
+  'virus-removal': 'contact.title.hardware',
+  backup: 'contact.title.hardware',
+  'custom-build': 'contact.title.customBuild',
+  'corporate-onboarding': 'contact.title.corporate',
+  'corporate-pc-setup': 'contact.title.corporate',
+};
+
 const SERVICE_OPTIONS = [
   { value: '', labelKey: 'contact.form.service.select' },
   { value: 'website', labelKey: 'contact.form.service.website' },
@@ -72,7 +90,7 @@ const Contact: React.FC = () => {
             <h1 className="text-[clamp(2.2rem,8vw,64px)] font-black mb-5 leading-none tracking-tightest font-display">
               <span className="text-white">{t('contact.title.ready')}</span>
               <br />
-              <span className="text-gradient">{t('contact.title.project')}</span>
+              <span className="text-gradient">{t(TITLE_BY_SERVICE[formData.service] ?? 'contact.title.project')}</span>
             </h1>
 
             <p className="text-base sm:text-lg text-gray-400 mb-8 leading-relaxed">{t('contact.subtitle')}</p>

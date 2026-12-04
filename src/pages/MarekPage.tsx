@@ -277,7 +277,7 @@ const MarekPage: React.FC = () => {
               <p
                 className="text-base sm:text-lg text-gray-300 mb-10 max-w-xl leading-relaxed"
               >
-                Spojuji 12 let zkušeností z automotive průmyslu s moderním webovým vývojem.
+                15 let v IT průmyslu (servery pro HP/HPE, automotive elektronika), 5+ let programování.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -353,7 +353,7 @@ const MarekPage: React.FC = () => {
               <p
                 className="text-base sm:text-lg text-gray-300 leading-relaxed"
               >
-                12 let jsem budoval a řídil kvalitářské systémy v automotive průmyslu. Naučilo mě to jedno —
+                V automotive průmyslu jsem budoval a řídil kvalitářské systémy. Naučilo mě to jedno —
                 každý detail rozhoduje a systémy musí fungovat spolehlivě. Dnes stejný přístup uplatňuji při
                 vývoji webů, e-shopů a digitálních systémů pro firmy.
               </p>

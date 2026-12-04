@@ -2,15 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Facebook, Instagram } from 'lucide-react';
-import LanguageToggle from './LanguageToggle';
 import Logo from './Logo';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { EASE_OUT } from '../lib/motion';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { t } = useLanguage();
   const location = useLocation();
 
   useEffect(() => {
@@ -95,8 +93,6 @@ const Header: React.FC = () => {
 
               <div className="w-px h-4 bg-white/10 mx-1" />
 
-              <LanguageToggle />
-
               <Link
                 to="/kontakt"
                 className="ml-1 px-4 py-1.5 text-sm font-medium text-white transition-all duration-200 rounded-md"
@@ -180,7 +176,6 @@ const Header: React.FC = () => {
               <a href="https://www.instagram.com/smooth_development/" target="_blank" rel="noopener noreferrer" tabIndex={isMobileMenuOpen ? 0 : -1} className="p-3 text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                 <Instagram className="w-5 h-5" />
               </a>
-              <LanguageToggle />
             </div>
           </div>
         </motion.div>

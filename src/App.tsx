@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { LanguageProvider } from './contexts/LanguageContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -51,29 +50,27 @@ function SiteLayout() {
 // StaticRouter during the build-time prerender (entry-server.tsx).
 function App() {
   return (
-    <LanguageProvider>
-      <MotionConfig reducedMotion="user">
-        <ScrollToTop />
-        <Routes>
-          <Route
-            path={PATHS.marek}
-            element={
-              <Suspense fallback={null}>
-                <MarekPage />
-              </Suspense>
-            }
-          />
-          <Route element={<SiteLayout />}>
-            <Route path={PATHS.home} element={<HomePage />} />
-            <Route path={PATHS.services} element={<ServicesPage />} />
-            <Route path={PATHS.about} element={<AboutPage />} />
-            <Route path={PATHS.work} element={<MadeBySmoothPage />} />
-            <Route path={PATHS.contact} element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
-      </MotionConfig>
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <ScrollToTop />
+      <Routes>
+        <Route
+          path={PATHS.marek}
+          element={
+            <Suspense fallback={null}>
+              <MarekPage />
+            </Suspense>
+          }
+        />
+        <Route element={<SiteLayout />}>
+          <Route path={PATHS.home} element={<HomePage />} />
+          <Route path={PATHS.services} element={<ServicesPage />} />
+          <Route path={PATHS.about} element={<AboutPage />} />
+          <Route path={PATHS.work} element={<MadeBySmoothPage />} />
+          <Route path={PATHS.contact} element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </MotionConfig>
   );
 }
 

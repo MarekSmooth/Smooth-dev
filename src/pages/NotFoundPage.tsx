@@ -1,16 +1,15 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { PATHS } from '../routes';
 
 // Prerendered to dist/404.html; Netlify serves that file with HTTP 404 for any unknown URL,
 // and the client router lands here too for unknown paths during in-app navigation.
 const NotFoundPage: React.FC = () => {
-  const { t } = useLanguage();
 
   useEffect(() => {
     document.title = t('seo.notfound.title');
-  }, [t]);
+  }, []);
 
   return (
     <section className="min-h-[70dvh] flex items-center bg-[#030712] pt-28 pb-16 px-5 sm:px-6">

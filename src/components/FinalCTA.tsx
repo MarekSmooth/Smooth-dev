@@ -2,11 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { EASE_OUT } from '../lib/motion';
 
 const FinalCTA: React.FC = () => {
-  const { t } = useLanguage();
 
   return (
     <section className="relative overflow-hidden bg-[#030712] px-5 sm:px-6 py-20 sm:py-28">

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Users2, Star, Clock, Shield } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
 
 const fadeUp = {
@@ -11,7 +11,6 @@ const fadeUp = {
 };
 
 const About: React.FC = () => {
-  const { t } = useLanguage();
 
   const achievements = [
     { icon: <Users2 className="w-5 h-5" />, value: t('about.achievement.expert.title'), label: t('about.achievement.expert.description'), color: 'text-violet-400', bg: 'bg-violet-500/10' },

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Phone, Mail, MapPin, ArrowUp, Facebook, Instagram } from 'lucide-react';
 import Logo from './Logo';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 
 const Footer: React.FC = () => {
-  const { t } = useLanguage();
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 

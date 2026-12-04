@@ -6,7 +6,7 @@ import { StaticRouter } from 'react-router-dom';
 import App from './App';
 
 export { PAGE_ROUTES, NOT_FOUND_ROUTE, LEGACY_REDIRECTS, SITE_URL } from './routes';
-export { translate } from './i18n/translations';
+export { t } from './i18n/texts';
 
 /**
  * Renders one URL to HTML for the build-time prerender. Waits for every lazy route chunk

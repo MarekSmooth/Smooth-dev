@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Send, Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -10,7 +10,6 @@ const fadeUp = {
 };
 
 const Contact: React.FC = () => {
-  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [serviceOpen, setServiceOpen] = useState(false);

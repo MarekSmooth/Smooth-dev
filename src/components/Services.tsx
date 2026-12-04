@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Layers, Wrench } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { EASE_OUT, SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
 import { softwareServices, hardwareServices, type ServiceItem } from '../data/services';
 
@@ -85,7 +85,6 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
 );
 
 const Services: React.FC = () => {
-  const { t } = useLanguage();
   const [filter, setFilter] = useState<Filter>('all');
 
   const showSoftware = filter === 'all' || filter === 'software';

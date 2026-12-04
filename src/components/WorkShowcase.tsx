@@ -2,12 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects } from '../data/projects';
 
 const WorkShowcase: React.FC = () => {
-  const { t } = useLanguage();
   const featured = portfolioProjects.slice(0, 3);
 
   return (

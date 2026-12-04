@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MessageCircle, FileSignature, Palette, Code2, Search, Rocket, LifeBuoy } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 
 const fadeUp = {
   initial: { opacity: 0, y: 32 },
@@ -51,7 +51,6 @@ function findPointAtY(path: SVGPathElement, targetY: number, totalLength: number
 }
 
 const ProcessSteps: React.FC = () => {
-  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);

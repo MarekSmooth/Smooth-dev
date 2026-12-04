@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects, PortfolioCategory } from '../data/projects';
 import { usePageSEO } from '../lib/useSEO';
@@ -25,7 +25,6 @@ const FILTERS: Array<{ key: PortfolioCategory | 'all'; labelKey: string }> = [
 const CATEGORY_ORDER: PortfolioCategory[] = ['website', 'webapp', 'eshop'];
 
 const MadeBySmoothPage: React.FC = () => {
-  const { t } = useLanguage();
   usePageSEO(PATHS.work);
 
   const [activeFilter, setActiveFilter] = useState<PortfolioCategory | 'all'>('all');

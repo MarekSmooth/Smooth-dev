@@ -4,7 +4,7 @@
 //   dist/index.html            → template (Vite's output, with hashed asset tags)
 //   dist-ssr/entry-server.js   → render(url) from `vite build --ssr`
 //
-// Writes dist/<route>/index.html for every PAGE_ROUTES entry, dist/404.html and dist/sitemap.xml.
+// Writes dist/<route>.html for every PAGE_ROUTES entry, dist/404.html and dist/sitemap.xml.
 
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -14,11 +14,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 
-const { render, PAGE_ROUTES, NOT_FOUND_ROUTE, SITE_URL, translate } = await import(
+const { render, PAGE_ROUTES, NOT_FOUND_ROUTE, SITE_URL, t } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 );
 
-const LANG = 'cs';
 const template = await readFile(join(distDir, 'index.html'), 'utf8');
 
 const SEO_BLOCK = /<!--seo:start[\s\S]*?<!--seo:end-->/;
@@ -51,8 +50,8 @@ async function prerender(path, outFile, { noindex = false } = {}, route) {
   if (/[�\u0000]/.test(appHtml)) throw new Error(`prerender: ${path} contains broken characters`);
 
   const head = headFor({
-    title: translate(LANG, route.seoTitleKey),
-    description: translate(LANG, route.seoDescriptionKey),
+    title: t(route.seoTitleKey),
+    description: t(route.seoDescriptionKey),
     url: noindex ? null : `${SITE_URL}${path}`,
     noindex,
   });
@@ -66,7 +65,9 @@ async function prerender(path, outFile, { noindex = false } = {}, route) {
 
 console.log('Prerendering:');
 for (const route of PAGE_ROUTES) {
-  const outFile = route.path === '/' ? 'index.html' : join(route.path.slice(1), 'index.html');
+  // Flat <name>.html (not <name>/index.html): Netlify serves /sluzby from sluzby.html directly,
+  // whereas a directory index makes it 301 /sluzby → /sluzby/ and the canonical URL would redirect.
+  const outFile = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
   await prerender(route.path, outFile, {}, route);
 }
 await prerender(NOT_FOUND_ROUTE.path, '404.html', { noindex: true }, NOT_FOUND_ROUTE);

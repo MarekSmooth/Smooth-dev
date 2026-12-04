@@ -3,14 +3,13 @@ import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import ShaderBackground from './ShaderBackground';
 
 const HERO_TITLE_MAX = 72; // px — matches the old clamp() ceiling
 const HERO_TITLE_MIN = 26; // px — below this we let the line wrap instead of shrinking further
 
 const Hero: React.FC = () => {
-  const { t } = useLanguage();
 
   const fadeUp = {
     initial: { opacity: 0, y: 40 },

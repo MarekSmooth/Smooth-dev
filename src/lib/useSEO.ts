@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { PAGE_ROUTES, SITE_URL } from '../routes';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 
 interface SEOOptions {
   title: string;
@@ -9,7 +9,7 @@ interface SEOOptions {
 }
 
 // Every page's <head> is already correct in its prerendered HTML (scripts/prerender.mjs).
-// This hook keeps it correct during client-side navigation and language switching, where
+// This hook keeps it correct during client-side navigation, where
 // the browser never fetches the next page's HTML.
 export function useSEO({ title, description, path }: SEOOptions) {
   useEffect(() => {
@@ -45,9 +45,8 @@ function setCanonical(href: string) {
   tag.href = href;
 }
 
-/** useSEO for one of the PAGE_ROUTES entries, translated into the active language. */
+/** useSEO for one of the PAGE_ROUTES entries, with its Czech title and description. */
 export function usePageSEO(path: string) {
-  const { t } = useLanguage();
   const route = PAGE_ROUTES.find((r) => r.path === path);
   if (!route) throw new Error(`usePageSEO: unknown route ${path}`);
   useSEO({ title: t(route.seoTitleKey), description: t(route.seoDescriptionKey), path });

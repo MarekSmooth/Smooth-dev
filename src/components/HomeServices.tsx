@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Wrench } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { EASE_OUT, SPRING_SNAPPY } from '../lib/motion';
 import { softwareServices } from '../data/services';
 
@@ -15,7 +15,6 @@ const fadeUp = {
 // service trails as a single clearly-labeled "also available" card. Deliberately not a second
 // copy of the full service catalog: that already lives on /sluzby, this just signals it exists.
 const HomeServices: React.FC = () => {
-  const { t } = useLanguage();
 
   return (
     <section className="bg-[#030712] py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">

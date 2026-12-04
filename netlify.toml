@@ -2,7 +2,37 @@
   publish = "dist"
   command = "npm run build"
 
+# Every page is prerendered to its own HTML file (scripts/prerender.mjs), so there is
+# deliberately NO "/* -> /index.html 200" SPA fallback: unknown URLs get dist/404.html
+# with a real HTTP 404, and Netlify serves existing files before evaluating any rule below.
+
+# Old English URLs -> Czech URLs (keep in sync with LEGACY_REDIRECTS in src/routes.ts).
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/services"
+  to = "/sluzby"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/o-nas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/made-by-smooth"
+  to = "/realizace"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/kontakt"
+  status = 301
+  force = true
+
+# Vite fingerprints everything in /assets (hash in the file name), so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

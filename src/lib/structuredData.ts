@@ -1,0 +1,48 @@
+import { SITE_URL, PATHS } from '../routes';
+import { findServicePage } from '../data/servicePages';
+
+// Page-specific JSON-LD, injected into the prerendered <head> by scripts/prerender.mjs.
+// The ProfessionalService node itself lives in index.html (on every page) under BUSINESS_ID.
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+
+const AREA_SERVED = [
+  { '@type': 'City', name: 'Brno' },
+  { '@type': 'AdministrativeArea', name: 'Jihomoravský kraj' },
+];
+
+export function structuredDataFor(path: string): object[] {
+  const page = findServicePage(path);
+  if (!page) return [];
+  const url = `${SITE_URL}${page.path}`;
+
+  const service: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.h1,
+    serviceType: page.name,
+    description: page.seoDescription,
+    url,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: AREA_SERVED,
+  };
+  if (page.minPrice) {
+    service.offers = {
+      '@type': 'Offer',
+      url,
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: page.minPrice, priceCurrency: 'CZK' },
+    };
+  }
+
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Úvod', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Služby', item: `${SITE_URL}${PATHS.services}` },
+      { '@type': 'ListItem', position: 3, name: page.name, item: url },
+    ],
+  };
+
+  return [service, breadcrumbs];
+}

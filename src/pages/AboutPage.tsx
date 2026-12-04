@@ -1,12 +1,10 @@
 import React from 'react';
 import About from '../components/About';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useSEO } from '../lib/useSEO';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
 
 const AboutPage: React.FC = () => {
-  const { t } = useLanguage();
-  useSEO({ title: t('seo.about.title'), description: t('seo.about.description'), path: '/about' });
-
+  usePageSEO(PATHS.about);
   return <About />;
 };
 

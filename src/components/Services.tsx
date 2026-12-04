@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Layers, Wrench } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { EASE_OUT, SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
+import { t } from '../i18n/texts';
+import { SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
 import { softwareServices, hardwareServices, type ServiceItem } from '../data/services';
+import { SERVICE_PAGES, PRICE_DISCLAIMER } from '../data/servicePages';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
+// Software cards link to their own landing page (/sluzby/<slug>); /sluzby is the hub.
+const detailPathFor = (id: string) => SERVICE_PAGES.find((p) => p.contactService === id && !p.priceList)?.path;
+const IT_SERVICE_PATH = SERVICE_PAGES.find((p) => p.priceList)?.path ?? '/sluzby';
+
 
 type Filter = 'all' | 'software' | 'hardware';
 
@@ -20,12 +21,9 @@ const cardCtaClass = '-mx-2 -my-2 px-2 py-2 inline-flex items-center gap-1 text-
 // Every card — software or hardware — shares one anatomy (icon, title, description, optional
 // feature pills, price, CTA) so the two categories read as one coherent system, distinguished
 // only by their color temperature and the two premium items' badge/border.
-const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: string) => string }> = ({ service, delay, t }) => (
-  <motion.div
+const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string; detailPath?: string }> = ({ service, t, detailPath }) => (
+  <m.div
     className="relative overflow-hidden rounded-2xl shimmer-card group"
-    initial={{ opacity: 0, y: 24 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay, ease: EASE_OUT }}
     style={{
       background: 'rgba(255,255,255,0.03)',
       border: service.premium ? '1px solid rgba(251,146,60,0.35)' : '1px solid rgba(255,255,255,0.07)',
@@ -53,7 +51,11 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
       </div>
 
       <h3 className="text-base sm:text-lg font-semibold text-white mb-2.5 font-display">
-        {t(service.titleKey)}
+        {detailPath ? (
+          <Link to={detailPath} className="hover:text-violet-200 transition-colors">{t(service.titleKey)}</Link>
+        ) : (
+          t(service.titleKey)
+        )}
       </h3>
       <p className="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
         {t(service.descriptionKey)}
@@ -62,7 +64,7 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
       {service.featureKeys && (
         <ul className="space-y-1.5 mb-5">
           {service.featureKeys.map((fk) => (
-            <li key={fk} className="flex items-center gap-2 text-xs text-gray-500">
+            <li key={fk} className="flex items-center gap-2 text-xs text-gray-400">
               <div className={`w-1 h-1 rounded-full ${service.iconColor} bg-current flex-shrink-0`} />
               {t(fk)}
             </li>
@@ -70,10 +72,17 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
         </ul>
       )}
 
+      {detailPath && (
+        <Link to={detailPath} className={`${cardCtaClass} self-start mb-4 text-violet-300 hover:text-violet-200 hover:bg-white/5`}>
+          {t('services.more')}
+          <ArrowRight className="w-3 h-3" />
+        </Link>
+      )}
+
       <div className="flex items-center justify-between gap-3 pt-2 mt-auto border-t border-white/[0.06]">
         <span className="text-sm font-semibold text-white flex-1 min-w-0">{t(service.priceKey)}</span>
         <Link
-          to={`/contact?service=${service.id}`}
+          to={`/kontakt?service=${service.id}`}
           className={`${cardCtaClass} flex-shrink-0 hover:bg-white/5 ${service.premium ? 'text-orange-300 hover:text-orange-200' : 'text-violet-300 hover:text-violet-200'}`}
         >
           {t('services.cta.card')}
@@ -81,11 +90,10 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
         </Link>
       </div>
     </div>
-  </motion.div>
+  </m.div>
 );
 
 const Services: React.FC = () => {
-  const { t } = useLanguage();
   const [filter, setFilter] = useState<Filter>('all');
 
   const showSoftware = filter === 'all' || filter === 'software';
@@ -105,34 +113,25 @@ const Services: React.FC = () => {
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
         {/* Header */}
-        <motion.div
+        <div
           className="mt-8 sm:mt-16 mb-10"
-          initial="initial"
-          animate="animate"
-          transition={{ staggerChildren: 0.12 }}
         >
-          <motion.h1
+          <h1
             className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tightest font-display text-white mb-4"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
           >
             {t('services.title')}
-          </motion.h1>
-          <motion.p
-            className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
+          </h1>
+          <p
+            className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed whitespace-pre-line"
           >
             {t('services.subtitle')}
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Category filter — same pill treatment as Made by Smooth's project filter */}
-        <motion.div
+        <m.div
           className="flex flex-wrap gap-2 mb-14"
-          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
         >
           {filterOptions.map((opt) => (
             <button
@@ -149,7 +148,7 @@ const Services: React.FC = () => {
               {opt.label}
             </button>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Software section — four equal cards, no single service inflated above the rest */}
         {showSoftware && (
@@ -162,11 +161,11 @@ const Services: React.FC = () => {
                 {t('services.section.software.title')}
               </h2>
             </div>
-            <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.software.subtitle')}</p>
+            <p className="text-sm text-gray-400 mb-6 sm:pl-12">{t('services.section.software.subtitle')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {softwareServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} delay={index * 0.06} t={t} />
+              {softwareServices.map((service) => (
+                <ServiceCard key={service.id} service={service} t={t} detailPath={detailPathFor(service.id)} />
               ))}
             </div>
           </section>
@@ -191,28 +190,33 @@ const Services: React.FC = () => {
                 {t('services.section.hardware.title')}
               </h2>
             </div>
-            <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.hardware.subtitle')}</p>
+            <p className="text-sm text-gray-400 mb-6 sm:pl-12">
+              {t('services.section.hardware.subtitle')}{' '}
+              <Link to={IT_SERVICE_PATH} className="inline-flex items-center gap-1 text-orange-300 hover:text-orange-200 underline underline-offset-2">
+                {t('services.section.hardware.more')}
+              </Link>
+            </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {hardwareServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} delay={(index % 6) * 0.05} t={t} />
+              {hardwareServices.map((service) => (
+                <ServiceCard key={service.id} service={service} t={t} />
               ))}
             </div>
           </section>
         )}
 
+        <p className="text-sm text-gray-400 leading-relaxed text-center max-w-2xl mx-auto mb-8">{PRICE_DISCLAIMER}</p>
+
         {/* CTA */}
-        <motion.div
+        <m.div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <Link to="/contact" className="btn-gradient group rounded-md">
+          <Link to="/kontakt" className="btn-gradient group rounded-md">
             <span>{t('services.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

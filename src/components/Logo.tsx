@@ -17,7 +17,9 @@ const Logo: React.FC<LogoProps> = ({ size = 'md', showText = true, className }) 
   return (
     <Link to="/" className="group inline-flex items-center">
       <img
-        src={showText ? '/LogoFull.png' : '/LogoIcon.png'}
+        src={showText ? '/logo-full.webp' : '/logo-icon.webp'}
+        width={showText ? 160 : 136}
+        height={showText ? 83 : 40}
         alt="Smooth Development"
         loading={showText ? 'lazy' : 'eager'}
         className={`${heightClass} w-auto object-contain flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(139,92,246,0.7)]`}

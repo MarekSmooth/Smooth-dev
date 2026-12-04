@@ -1,10 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ArrowUp, Facebook, Instagram } from 'lucide-react';
 import Logo from './Logo';
-import { useLanguage } from '../contexts/LanguageContext';
+import { BUSINESS } from '../data/business';
+import { PATHS } from '../routes';
+import { t } from '../i18n/texts';
+
+// Build year: the footer is prerendered, so this is fixed at deploy time.
+const COPYRIGHT_YEAR = new Date().getFullYear();
 
 const Footer: React.FC = () => {
-  const { t } = useLanguage();
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -23,13 +28,13 @@ const Footer: React.FC = () => {
 
             {/* Contact */}
             <div className="order-1 lg:order-2 flex flex-col items-center lg:items-stretch gap-2.5 lg:justify-center">
-              <a href="tel:+420776677137" className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors duration-200">
+              <a href={BUSINESS.phoneHref} className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors duration-200">
                 <Phone className="w-3.5 h-3.5 text-violet-400 flex-shrink-0" />
-                +420 776 677 137
+                {BUSINESS.phone}
               </a>
-              <a href="mailto:info@smooth-development.com" className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors duration-200">
+              <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2 text-gray-400 hover:text-white text-xs transition-colors duration-200">
                 <Mail className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
-                info@smooth-development.com
+                {BUSINESS.email}
               </a>
               <div className="flex items-center gap-2 text-gray-400 text-xs">
                 <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
@@ -44,7 +49,7 @@ const Footer: React.FC = () => {
               href="https://www.facebook.com/people/Smooth-Development/61591219212769/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-500 hover:text-white transition-all duration-200"
+              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
               aria-label="Facebook"
             >
               <Facebook className="w-3.5 h-3.5" />
@@ -53,7 +58,7 @@ const Footer: React.FC = () => {
               href="https://www.instagram.com/smooth_development/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-500 hover:text-white transition-all duration-200"
+              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="w-3.5 h-3.5" />
@@ -69,10 +74,23 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Copyright — last on mobile (below everything); centered between the side groups on desktop */}
-          <p className="order-4 text-gray-600 text-xs text-center lg:hidden">{t('footer.copyright')}</p>
+          <p className="order-4 text-gray-400 text-xs text-center lg:hidden">© {COPYRIGHT_YEAR} Smooth Development</p>
           <div className="hidden lg:flex lg:order-3 lg:flex-1 lg:items-center lg:justify-center lg:min-w-0">
-            <p className="text-gray-600 text-xs whitespace-nowrap">{t('footer.copyright')}</p>
+            <p className="text-gray-400 text-xs whitespace-nowrap">© {COPYRIGHT_YEAR} Smooth Development</p>
           </div>
+        </div>
+
+        {/* Business identification (required for a sole trader's website) + privacy policy. */}
+        <div className="mt-8 pt-6 border-t border-white/[0.06] text-center lg:text-left text-xs text-gray-400 leading-relaxed">
+          <p>
+            {BUSINESS.owner} · IČO {BUSINESS.ico} · Sídlo: {BUSINESS.seat}
+          </p>
+          <p>
+            {BUSINESS.registration} {BUSINESS.vat}{' '}
+            <Link to={PATHS.privacy} className="underline underline-offset-2 hover:text-white">
+              {t('footer.privacy')}
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

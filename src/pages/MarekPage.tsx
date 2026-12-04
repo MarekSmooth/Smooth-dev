@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
@@ -14,15 +14,12 @@ import {
 } from 'lucide-react';
 import { EASE_OUT, SPRING_SNAPPY } from '../lib/motion';
 import ShaderBackground from '../components/ShaderBackground';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
+import { BUSINESS } from '../data/business';
+import { portfolioImage } from '../lib/images';
+import { Link } from 'react-router-dom';
 
-const PAGE_TITLE = 'Marek Hladký — Full-stack Developer & Quality Specialist';
-const PAGE_DESCRIPTION = 'Full-stack web developer a quality systems specialist z Brna. Zakladatel Smooth Development.';
-const CANONICAL_URL = 'https://smooth-development.com/marek';
-
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const webSkills = [
   'Full-stack vývoj (PHP, MySQL, JavaScript, React)',
@@ -57,7 +54,7 @@ const projects: MarekProject[] = [
     tags: ['Agentura', 'Web & Brand'],
     tagColor: 'bg-violet-500/15 text-violet-300 border-violet-500/20',
     url: 'https://smooth-development.com',
-    image: '/portfolio/sd.png',
+    image: '/portfolio/sd',
   },
   {
     title: 'MN Shine Detailing',
@@ -65,7 +62,7 @@ const projects: MarekProject[] = [
     tags: ['Auto Detailing', 'Webdesign'],
     tagColor: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/20',
     url: 'https://mnshine.cz',
-    image: '/portfolio/mnshine.jpg',
+    image: '/portfolio/mnshine',
   },
   {
     title: 'Autoškola JEDU! Brno',
@@ -73,7 +70,7 @@ const projects: MarekProject[] = [
     tags: ['Autoškola', 'Webdesign'],
     tagColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/20',
     url: 'https://autoskolajedu.cz',
-    image: '/portfolio/autoskolajedu.jpg',
+    image: '/portfolio/autoskolajedu',
   },
   {
     title: 'Vraky Brno',
@@ -81,7 +78,7 @@ const projects: MarekProject[] = [
     tags: ['Odtahová služba', 'Webdesign'],
     tagColor: 'bg-rose-500/15 text-rose-300 border-rose-500/20',
     url: 'https://vraky-brno.cz',
-    image: '/portfolio/vrakybrno.jpg',
+    image: '/portfolio/vrakybrno',
   },
   {
     title: 'AQMS',
@@ -89,7 +86,7 @@ const projects: MarekProject[] = [
     tags: ['Quality Systems', 'Ve vývoji'],
     tagColor: 'bg-amber-500/15 text-amber-300 border-amber-500/20',
     url: null,
-    image: '/portfolio/aqms.png',
+    image: '/portfolio/aqms',
   },
 ];
 
@@ -179,43 +176,13 @@ const MeshGradientBackdrop: React.FC = () => (
   />
 );
 
-// This page is a standalone personal site, not part of the Smooth Development SPA's shared
-// layout — index.html only ships Smooth's own title/description/canonical, so they're swapped
-// in here for the duration of the visit and restored on unmount (matters because this is a
-// client-routed SPA, not a per-route server render).
+// This page is a standalone personal site, not part of the Smooth Development shared layout.
 const MarekPage: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState('');
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = PAGE_TITLE;
-
-    const descriptionTag = document.querySelector('meta[name="description"]');
-    const previousDescription = descriptionTag?.getAttribute('content') ?? null;
-    descriptionTag?.setAttribute('content', PAGE_DESCRIPTION);
-
-    let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    const canonicalExisted = !!canonicalTag;
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.rel = 'canonical';
-      document.head.appendChild(canonicalTag);
-    }
-    const previousCanonicalHref = canonicalTag.href;
-    canonicalTag.href = CANONICAL_URL;
-
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription !== null) descriptionTag?.setAttribute('content', previousDescription);
-      if (canonicalExisted) {
-        canonicalTag!.href = previousCanonicalHref;
-      } else {
-        canonicalTag?.remove();
-      }
-    };
-  }, []);
+  usePageSEO(PATHS.marek);
 
   // Scroll-spy: highlights the nav link for whichever section is crossing the vertical center
   // of the viewport, same active-indicator language as the main site's Header.
@@ -251,7 +218,7 @@ const MarekPage: React.FC = () => {
       {/* Top bar — wordmark + anchor nav, no Smooth Development branding */}
       <header className="fixed w-full top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-xl">
         <div className="absolute bottom-0 left-0 right-0 h-px bg-white/[0.06]" />
-        <motion.div
+        <m.div
           className="absolute bottom-0 left-0 h-px w-full origin-left"
           style={{ scaleX: progressScaleX, background: 'linear-gradient(90deg, #7c3aed, #22d3ee)' }}
         />
@@ -286,43 +253,34 @@ const MarekPage: React.FC = () => {
 
       {/* Hero */}
       <section ref={heroRef} className="min-h-svh flex items-center pt-16 pb-16 relative overflow-hidden">
-        <motion.div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" style={{ y: orbY1 }} />
-        <motion.div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 animate-pulse-slow" style={{ y: orbY2, animationDelay: '2s' }} />
+        <m.div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" style={{ y: orbY1 }} />
+        <m.div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 animate-pulse-slow" style={{ y: orbY2, animationDelay: '2s' }} />
 
         <div className="max-w-5xl mx-auto px-5 sm:px-6 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
-            <motion.div
+            <div
               className="order-2 lg:order-1"
-              initial="initial"
-              animate="animate"
-              transition={{ staggerChildren: 0.12 }}
             >
-              <motion.h1
+              <h1
                 className="text-[clamp(2.5rem,9vw,88px)] font-black mb-4 leading-none tracking-tightest font-display"
-                variants={fadeUp}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
               >
                 <span className="text-white">Marek </span>
                 <span className="text-gradient-violet">Hladký</span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
+              <p
                 className="text-lg sm:text-2xl text-gray-300 mb-5 max-w-2xl leading-relaxed font-medium"
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
               >
                 Full-stack Web Developer & Quality Systems Specialist
-              </motion.p>
+              </p>
 
-              <motion.p
+              <p
                 className="text-base sm:text-lg text-gray-300 mb-10 max-w-xl leading-relaxed"
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
               >
                 Spojuji 12 let zkušeností z automotive průmyslu s moderním webovým vývojem.
-              </motion.p>
+              </p>
 
-              <motion.div className="flex flex-col sm:flex-row gap-3 sm:gap-4" variants={fadeUp} transition={{ duration: 0.6, ease: 'easeOut' }}>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <a
                   href="#projekty"
                   className="btn-gradient group justify-center rounded-md"
@@ -338,12 +296,12 @@ const MarekPage: React.FC = () => {
                 >
                   <span>Napište mi</span>
                 </a>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Portrait — gradient ring + ambient glow, photo itself stays still to keep a
                 professional read (a bobbing headshot undercuts a quality-systems credibility pitch) */}
-            <motion.div
+            <m.div
               className="order-1 lg:order-2 flex justify-center lg:justify-end"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -357,14 +315,18 @@ const MarekPage: React.FC = () => {
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a0a]">
                     <img
-                      src="/personalpage/marek.jpeg"
+                      src="/personalpage/marek-480.webp"
+                      srcSet="/personalpage/marek-480.webp 480w, /personalpage/marek-800.webp 800w"
+                      sizes="(min-width: 1024px) 224px, (min-width: 640px) 160px, 112px"
+                      width={224}
+                      height={224}
                       alt="Marek Hladký"
                       className="w-full h-full object-cover"
                     />
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -374,7 +336,7 @@ const MarekPage: React.FC = () => {
         <div className="orb absolute top-0 right-0 w-[350px] h-[350px] bg-violet-600/10 animate-pulse-slow" />
         <div className="max-w-3xl mx-auto relative z-10">
           <div className="flex gap-5 sm:gap-7">
-            <motion.div
+            <m.div
               className="hidden sm:block w-1 rounded-full flex-shrink-0"
               style={{ background: 'linear-gradient(to bottom, #7c3aed, rgba(34,211,238,0.3))', transformOrigin: 'top' }}
               initial={{ scaleY: 0 }}
@@ -383,26 +345,18 @@ const MarekPage: React.FC = () => {
               transition={{ duration: 0.9, ease: EASE_OUT }}
             />
             <div>
-              <motion.h2
+              <h2
                 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-8"
-                initial={{ opacity: 0, x: -32 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6 }}
               >
                 O mně
-              </motion.h2>
-              <motion.p
+              </h2>
+              <p
                 className="text-base sm:text-lg text-gray-300 leading-relaxed"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
               >
                 12 let jsem budoval a řídil kvalitářské systémy v automotive průmyslu. Naučilo mě to jedno —
                 každý detail rozhoduje a systémy musí fungovat spolehlivě. Dnes stejný přístup uplatňuji při
                 vývoji webů, e-shopů a digitálních systémů pro firmy.
-              </motion.p>
+              </p>
             </div>
           </div>
         </div>
@@ -412,23 +366,15 @@ const MarekPage: React.FC = () => {
       <section id="dovednosti" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute bottom-0 left-1/4 w-[350px] h-[350px] bg-violet-500/10 animate-glow-pulse" />
         <div className="max-w-5xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Co umím
-          </motion.h2>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            <motion.div
+            <m.div
               className="group glass rounded-2xl p-6 sm:p-8"
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -443,14 +389,10 @@ const MarekPage: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="group glass rounded-2xl p-6 sm:p-8"
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -465,7 +407,7 @@ const MarekPage: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -478,25 +420,17 @@ const MarekPage: React.FC = () => {
       <section id="zkusenosti" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute top-0 left-1/4 w-[380px] h-[380px] bg-cyan-500/8 animate-pulse-slow" />
         <div className="max-w-3xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Zkušenosti
-          </motion.h2>
+          </h2>
 
           <div className="mb-16 sm:mb-20">
             {timeline.map((item, i) => (
-              <motion.div
+              <div
                 key={item.role + item.period}
                 className={`relative pl-6 sm:pl-8 ${i === timeline.length - 1 ? 'border-transparent' : 'border-l border-white/10'} pb-10 sm:pb-12 last:pb-0`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: Math.min(i * 0.08, 0.4) }}
               >
                 <span className="absolute left-0 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-violet-400 to-cyan-400 ring-4 ring-[#0a0a0a]" />
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
@@ -505,16 +439,12 @@ const MarekPage: React.FC = () => {
                 </div>
                 <p className="text-sm text-violet-300 mb-2">{item.company}</p>
                 <p className="text-sm text-gray-300 leading-relaxed max-w-xl">{item.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
+            <div
             >
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Vzdělání</h3>
               <div className="space-y-3">
@@ -526,13 +456,9 @@ const MarekPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
+            <div
             >
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Certifikace</h3>
               <div className="space-y-3">
@@ -546,7 +472,7 @@ const MarekPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -559,31 +485,23 @@ const MarekPage: React.FC = () => {
       <section id="projekty" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute top-0 right-1/4 w-[400px] h-[400px] bg-violet-600/10 animate-pulse-slow" />
         <div className="max-w-5xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Vybrané projekty
-          </motion.h2>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            {projects.map((project, i) => {
+            {projects.map((project) => {
               const domain = project.url
                 ? project.url.replace(/^https?:\/\//, '').replace(/^www\./, '')
                 : null;
 
               return (
-                <motion.div
+                <m.div
                   key={project.title}
                   className="group relative rounded-2xl overflow-hidden"
                   style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.08)' }}
-                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
                   whileHover={{ y: -6, transition: SPRING_SNAPPY }}
                 >
                   {project.url && (
@@ -602,21 +520,23 @@ const MarekPage: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                     <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                     <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                      <span className="text-[11px] text-gray-500">{domain ?? 've vývoji'}</span>
+                      <span className="text-[11px] text-gray-400">{domain ?? 've vývoji'}</span>
                     </div>
                     {project.url ? (
-                      <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />
+                      <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />
                     ) : (
-                      <Wrench className="w-3.5 h-3.5 text-gray-600 flex-shrink-0" />
+                      <Wrench className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                     )}
                   </div>
 
                   {/* Visual */}
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <img
-                      src={project.image}
+                      {...portfolioImage(project.image)}
+                      sizes="(min-width: 640px) 50vw, 100vw"
                       alt={project.title}
                       loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -640,7 +560,7 @@ const MarekPage: React.FC = () => {
                     className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                     style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.3)' }}
                   />
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -655,12 +575,8 @@ const MarekPage: React.FC = () => {
         />
         <div className="orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-violet-600/15 animate-glow-pulse" />
 
-        <motion.div
+        <div
           className="max-w-2xl mx-auto text-center relative z-10"
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: EASE_OUT }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-5">
             Pojďme spolupracovat
@@ -669,7 +585,7 @@ const MarekPage: React.FC = () => {
             Hledáte partnera pro webový projekt nebo digitální řešení? Nebo hledáte zkušeného quality
             specialistu pro spolupráci? Ozvěte se — rád si o projektu popovídám.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
@@ -680,13 +596,9 @@ const MarekPage: React.FC = () => {
       <section id="kontakt" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute bottom-0 right-1/3 w-[350px] h-[350px] bg-cyan-500/8 animate-pulse-slow" />
         <div className="max-w-2xl mx-auto relative z-10">
-          <motion.div
+          <div
             className="rounded-2xl p-6 sm:p-10 text-center"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-            initial={{ opacity: 0, scale: 0.97, y: 28 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-2xl sm:text-3xl font-black leading-none tracking-tightest font-display text-white mb-6">
               Kontakt
@@ -715,18 +627,22 @@ const MarekPage: React.FC = () => {
               <span>Napsat zprávu</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Footer — intentionally minimal, no Smooth Development logo */}
       <footer className="relative px-5 sm:px-6 py-8 border-t border-white/[0.06]">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} Marek Hladký</p>
           <a href="https://smooth-development.com" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors duration-200">
             smooth-development.com
           </a>
         </div>
+        <p className="max-w-5xl mx-auto mt-3 text-center sm:text-left text-xs text-gray-400">
+          IČO {BUSINESS.ico} · Sídlo: {BUSINESS.seat} · {BUSINESS.registration}{' '}
+          <Link to={PATHS.privacy} className="underline underline-offset-2 hover:text-white">Ochrana osobních údajů</Link>
+        </p>
       </footer>
     </div>
   );

@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Plus, Facebook, Instagram } from 'lucide-react';
-import LanguageToggle from './LanguageToggle';
 import Logo from './Logo';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { EASE_OUT } from '../lib/motion';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { t } = useLanguage();
   const location = useLocation();
 
   useEffect(() => {
@@ -30,9 +28,10 @@ const Header: React.FC = () => {
 
   const navigationItems = [
     { path: '/', label: t('nav.home') },
-    { path: '/services', label: t('nav.services') },
-    { path: '/about', label: t('nav.about') },
-    { path: '/made-by-smooth', label: t('nav.made') },
+    { path: '/sluzby', label: t('nav.services') },
+    { path: '/audit-webu', label: t('nav.audit') },
+    { path: '/o-nas', label: t('nav.about') },
+    { path: '/realizace', label: t('nav.made') },
   ];
 
   const isActivePath = (path: string) => location.pathname === path;
@@ -78,7 +77,7 @@ const Header: React.FC = () => {
                 href="https://www.facebook.com/people/Smooth-Development/61591219212769/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
+                className="text-gray-400 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
                 aria-label="Facebook"
               >
                 <Facebook className="w-4 h-4" />
@@ -87,7 +86,7 @@ const Header: React.FC = () => {
                 href="https://www.instagram.com/smooth_development/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
+                className="text-gray-400 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -95,10 +94,8 @@ const Header: React.FC = () => {
 
               <div className="w-px h-4 bg-white/10 mx-1" />
 
-              <LanguageToggle />
-
               <Link
-                to="/contact"
+                to="/kontakt"
                 className="ml-1 px-4 py-1.5 text-sm font-medium text-white transition-all duration-200 rounded-md"
                 style={{
                   background: 'linear-gradient(135deg, rgba(124,58,237,0.8), rgba(109,40,217,0.8))',
@@ -132,7 +129,7 @@ const Header: React.FC = () => {
 
       {/* Mobile Menu — permanently mounted (never conditionally rendered) rather than mounted on
           first click, so opening it doesn't pay any first-render cost at interaction time. */}
-      <motion.div
+      <m.div
         className="fixed inset-0 z-40 bg-[#030712] md:hidden"
         initial={false}
         animate={{ opacity: isMobileMenuOpen ? 1 : 0 }}
@@ -140,7 +137,7 @@ const Header: React.FC = () => {
         aria-hidden={!isMobileMenuOpen}
         transition={{ duration: 0.2, ease: EASE_OUT }}
       >
-        <motion.div
+        <m.div
           className="pt-24 px-6"
           initial={false}
           animate={{ opacity: isMobileMenuOpen ? 1 : 0, y: isMobileMenuOpen ? 0 : -12 }}
@@ -165,7 +162,7 @@ const Header: React.FC = () => {
             ))}
 
             <Link
-              to="/contact"
+              to="/kontakt"
               tabIndex={isMobileMenuOpen ? 0 : -1}
               onClick={() => setIsMobileMenuOpen(false)}
               className="btn-gradient block w-full text-center mt-6 rounded-md"
@@ -180,11 +177,10 @@ const Header: React.FC = () => {
               <a href="https://www.instagram.com/smooth_development/" target="_blank" rel="noopener noreferrer" tabIndex={isMobileMenuOpen ? 0 : -1} className="p-3 text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                 <Instagram className="w-5 h-5" />
               </a>
-              <LanguageToggle />
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </>
   );
 };

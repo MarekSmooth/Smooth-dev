@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  WebsiteGlyph, EcommerceGlyph, MobileGlyph, DatabaseGlyph,
+  WebsiteGlyph, EcommerceGlyph, DatabaseGlyph, AiGlyph,
   DiagnosticsGlyph, CleaningGlyph, ReinstallGlyph, UpgradeGlyph, ShieldGlyph, TransferGlyph, BuildGlyph, OnboardingGlyph, PackageGlyph,
 } from './serviceIcons';
 
@@ -43,17 +43,6 @@ export const softwareServices: ServiceItem[] = [
     iconBg: 'bg-cyan-500/10',
   },
   {
-    id: 'mobile',
-    icon: <MobileGlyph className="w-6 h-6" />,
-    titleKey: 'services.mobile.title',
-    descriptionKey: 'services.mobile.description',
-    priceKey: 'services.mobile.price',
-    featureKeys: ['services.mobile.feature1', 'services.mobile.feature2', 'services.mobile.feature3', 'services.mobile.feature4'],
-    accent: 'from-blue-500/20 to-indigo-600/10',
-    iconColor: 'text-blue-400',
-    iconBg: 'bg-blue-500/10',
-  },
-  {
     id: 'database',
     icon: <DatabaseGlyph className="w-6 h-6" />,
     titleKey: 'services.database.title',
@@ -63,6 +52,17 @@ export const softwareServices: ServiceItem[] = [
     accent: 'from-emerald-500/20 to-teal-600/10',
     iconColor: 'text-emerald-400',
     iconBg: 'bg-emerald-500/10',
+  },
+  {
+    id: 'ai',
+    icon: <AiGlyph className="w-6 h-6" />,
+    titleKey: 'services.ai.title',
+    descriptionKey: 'services.ai.description',
+    priceKey: 'services.ai.price',
+    featureKeys: ['services.ai.feature1', 'services.ai.feature2', 'services.ai.feature3', 'services.ai.feature4'],
+    accent: 'from-blue-500/20 to-indigo-600/10',
+    iconColor: 'text-blue-400',
+    iconBg: 'bg-blue-500/10',
   },
 ];
 

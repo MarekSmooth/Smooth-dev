@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
+import { portfolioImage } from '../lib/images';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects, PortfolioCategory } from '../data/projects';
-import { useSEO } from '../lib/useSEO';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const FILTERS: Array<{ key: PortfolioCategory | 'all'; labelKey: string }> = [
   { key: 'all', labelKey: 'made.filter.all' },
@@ -24,8 +22,7 @@ const FILTERS: Array<{ key: PortfolioCategory | 'all'; labelKey: string }> = [
 const CATEGORY_ORDER: PortfolioCategory[] = ['website', 'webapp', 'eshop'];
 
 const MadeBySmoothPage: React.FC = () => {
-  const { t } = useLanguage();
-  useSEO({ title: t('seo.made.title'), description: t('seo.made.description'), path: '/made-by-smooth' });
+  usePageSEO(PATHS.work);
 
   const [activeFilter, setActiveFilter] = useState<PortfolioCategory | 'all'>('all');
 
@@ -55,34 +52,25 @@ const MadeBySmoothPage: React.FC = () => {
         <div className="max-w-6xl mx-auto">
 
           {/* Header */}
-          <motion.div
+          <div
             className="mb-10 sm:mb-16"
-            initial="initial"
-            animate="animate"
-            transition={{ staggerChildren: 0.12 }}
           >
-            <motion.h1
+            <h1
               className="text-[clamp(2.2rem,8vw,72px)] font-black leading-none tracking-tightest font-display mb-4"
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
             >
               <span className="text-gradient">{t('made.title')}</span>
-            </motion.h1>
-            <motion.p
+            </h1>
+            <p
               className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed"
-              variants={fadeUp}
-              transition={{ duration: 0.6 }}
             >
               {t('made.subtitle')}
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
 
           {/* Filters */}
-          <motion.div
+          <m.div
             className="flex flex-wrap gap-2 mb-10 sm:mb-12"
-            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
           >
             {FILTERS.map((filter) => (
               <button
@@ -97,7 +85,7 @@ const MadeBySmoothPage: React.FC = () => {
                 {t(filter.labelKey)}
               </button>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Projects */}
           <div className="space-y-4 sm:space-y-6 mb-12 sm:mb-16">
@@ -108,24 +96,16 @@ const MadeBySmoothPage: React.FC = () => {
               return (
               <React.Fragment key={project.title}>
                 {showCategoryHeading && (
-                  <motion.div
+                  <div
                     className={`flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-violet-300/80 ${index === 0 ? '' : 'pt-4 sm:pt-6'}`}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.5 }}
                   >
                     {t(`made.filter.${project.category}`)}
                     <span className="flex-1 h-px bg-white/10" />
-                  </motion.div>
+                  </div>
                 )}
-              <motion.div
+              <m.div
                 className="group relative rounded-2xl overflow-hidden"
                 style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.6, delay: index * 0.06 }}
                 whileHover={{ y: -3, transition: SPRING_SNAPPY }}
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
@@ -143,15 +123,17 @@ const MadeBySmoothPage: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                       <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                        <span className="text-[11px] text-gray-500">{project.domain}</span>
+                        <span className="text-[11px] text-gray-400">{project.domain}</span>
                       </div>
-                      <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />
+                      <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />
                     </div>
                     <div className="relative flex-1 overflow-hidden">
                       <img
-                        src={project.image}
+                        {...portfolioImage(project.image)}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={project.title}
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -163,14 +145,16 @@ const MadeBySmoothPage: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                       <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                        <span className="text-[11px] text-gray-500">{project.domain}</span>
+                        <span className="text-[11px] text-gray-400">{project.domain}</span>
                       </div>
                     </div>
                     <div className="relative flex-1 overflow-hidden">
                       <img
-                        src={project.image}
+                        {...portfolioImage(project.image)}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={project.title}
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-top"
                       />
                     </div>
@@ -208,25 +192,21 @@ const MadeBySmoothPage: React.FC = () => {
 
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                   style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.25)' }} />
-              </motion.div>
+              </m.div>
               </React.Fragment>
               );
             })}
           </div>
 
           {/* CTA */}
-          <motion.div
+          <div
             className="flex justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
           >
-            <Link to="/contact" className="btn-gradient group rounded-md">
+            <Link to="/kontakt" className="btn-gradient group rounded-md">
               <span>{t('made.cta')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

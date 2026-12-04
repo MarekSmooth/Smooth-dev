@@ -1,17 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Users2, Star, Clock, Shield } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const About: React.FC = () => {
-  const { t } = useLanguage();
 
   const achievements = [
     { icon: <Users2 className="w-5 h-5" />, value: t('about.achievement.expert.title'), label: t('about.achievement.expert.description'), color: 'text-violet-400', bg: 'bg-violet-500/10' },
@@ -29,32 +24,29 @@ const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
           {/* Left: Text */}
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ staggerChildren: 0.12 }}
+          <div
           >
-            <motion.h1
+            <h1
               className="text-[clamp(2.2rem,8vw,64px)] font-black mb-5 leading-none tracking-tightest font-display"
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
             >
               <span className="text-white">{t('about.title.crafting')}</span>
               <br />
               <span className="text-gradient">{t('about.title.excellence')}</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              className="text-base sm:text-lg text-gray-400 mb-8 max-w-lg leading-relaxed"
-              variants={fadeUp}
-              transition={{ duration: 0.6 }}
+            <p
+              className="text-base sm:text-lg text-gray-400 mb-5 max-w-lg leading-relaxed whitespace-pre-line"
             >
               {t('about.description')}
-            </motion.p>
+            </p>
+
+            {/* Who the contracting party is (two people work on projects, one sole trader signs). */}
+            <p className="text-sm text-gray-300 mb-8 max-w-lg leading-relaxed border-l-2 border-violet-500/50 pl-4">
+              {t('about.contract')}
+            </p>
 
             {/* Features */}
-            <motion.div className="space-y-3 mb-8" variants={fadeUp} transition={{ duration: 0.6 }}>
+            <div className="space-y-3 mb-8">
               {[
                 { title: t('about.expertise.title'), desc: t('about.expertise.description') },
                 { title: t('about.custom.title'), desc: t('about.custom.description') },
@@ -63,37 +55,29 @@ const About: React.FC = () => {
                 <div key={i} className="flex items-start gap-3 p-3 sm:p-4 rounded-xl glass-hover">
                   <CheckCircle2 className="w-5 h-5 text-violet-400 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-white text-sm mb-0.5">{feat.title}</h4>
-                    <p className="text-gray-500 text-xs sm:text-sm">{feat.desc}</p>
+                    <h2 className="font-semibold text-white text-sm mb-0.5">{feat.title}</h2>
+                    <p className="text-gray-400 text-xs sm:text-sm">{feat.desc}</p>
                   </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
-            <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-              <Link to="/contact" className="btn-gradient group rounded-md inline-flex">
+            <div>
+              <Link to="/kontakt" className="btn-gradient group rounded-md inline-flex">
                 <span>{t('about.cta')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right: Achievement cards */}
-          <motion.div
+          <div
             className="grid grid-cols-2 gap-3 sm:gap-4 mt-4 lg:mt-0"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
             {achievements.map((item, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 className="glass-hover rounded-2xl p-4 sm:p-6 flex flex-col gap-3"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
                 whileHover={{ y: -4, transition: SPRING_SNAPPY }}
               >
                 <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${item.bg} ${item.color} flex items-center justify-center`}>
@@ -101,30 +85,26 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <div className={`text-sm sm:text-base font-bold font-display ${item.color} mb-0.5`}>{item.value}</div>
-                  <div className="text-[11px] sm:text-xs text-gray-500 leading-snug">{item.label}</div>
+                  <div className="text-[11px] sm:text-xs text-gray-400 leading-snug">{item.label}</div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
 
             {/* Accent card */}
-            <motion.div
+            <div
               className="col-span-2 rounded-2xl p-5 sm:p-6 relative overflow-hidden"
               style={{
                 background: 'linear-gradient(135deg, rgba(124,58,237,0.15), rgba(34,211,238,0.08))',
                 border: '1px solid rgba(139,92,246,0.2)',
               }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
             >
               <div className="orb absolute -right-8 -top-8 w-32 h-32 bg-violet-500/20" />
               <div className="relative z-10">
                 <div className="text-3xl sm:text-4xl font-black font-display text-gradient mb-1">50+</div>
                 <div className="text-xs sm:text-sm text-gray-400">{t('hero.stats.projects')}</div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

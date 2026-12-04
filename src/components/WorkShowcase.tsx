@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/texts';
+import { portfolioImage } from '../lib/images';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects } from '../data/projects';
 
 const WorkShowcase: React.FC = () => {
-  const { t } = useLanguage();
   const featured = portfolioProjects.slice(0, 3);
 
   return (
@@ -15,12 +15,8 @@ const WorkShowcase: React.FC = () => {
       <div className="orb absolute bottom-0 right-0 w-[450px] h-[450px] bg-violet-600/10 animate-glow-pulse" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
+        <div
           className="mb-12 sm:mb-16 max-w-2xl"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-4">
             {t('work.title')}
@@ -28,14 +24,14 @@ const WorkShowcase: React.FC = () => {
           <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
             {t('work.subtitle')}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mb-12">
           {featured.map((project, i) => {
             const isClickable = project.url !== '#';
             const domain = isClickable ? project.url.replace(/^https?:\/\//, '').replace(/^www\./, '') : '';
             return (
-              <motion.div
+              <m.div
                 key={i}
                 className={`group relative rounded-2xl overflow-hidden${isClickable ? ' cursor-pointer' : ' cursor-default'}`}
                 style={{
@@ -45,10 +41,6 @@ const WorkShowcase: React.FC = () => {
                   gridTemplateRows: '40px 220px auto',
                 }}
                 onClick={isClickable ? () => window.open(project.url, '_blank', 'noopener,noreferrer') : undefined}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
                 whileHover={isClickable ? { y: -4, transition: SPRING_SNAPPY } : {}}
               >
                 {/* Browser chrome */}
@@ -57,17 +49,19 @@ const WorkShowcase: React.FC = () => {
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                   <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                   <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                    <span className="text-[11px] text-gray-500">{domain}</span>
+                    <span className="text-[11px] text-gray-400">{domain}</span>
                   </div>
-                  {isClickable && <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />}
+                  {isClickable && <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />}
                 </div>
 
                 {/* Screenshot */}
                 <div className="relative overflow-hidden">
                   <img
-                    src={project.image}
+                    {...portfolioImage(project.image)}
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     alt={t(project.titleKey)}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -92,23 +86,19 @@ const WorkShowcase: React.FC = () => {
                     style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.3)' }}
                   />
                 )}
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
 
-        <motion.div
+        <div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
         >
-          <Link to="/made-by-smooth" className="btn-outline group rounded-md inline-flex">
+          <Link to="/realizace" className="btn-outline group rounded-md inline-flex">
             <span>{t('work.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

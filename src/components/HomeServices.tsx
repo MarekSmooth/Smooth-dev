@@ -5,6 +5,10 @@ import { ArrowRight, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { softwareServices } from '../data/services';
+import { SERVICE_PAGES } from '../data/servicePages';
+
+const detailPathFor = (id: string) => SERVICE_PAGES.find((p) => p.contactService === id && !p.priceList)?.path ?? '/sluzby';
+const IT_SERVICE_PATH = SERVICE_PAGES.find((p) => p.priceList)?.path ?? '/sluzby';
 
 
 // Homepage teaser for /sluzby — development leads (four cards, full color, first), IT/hardware
@@ -43,7 +47,10 @@ const HomeServices: React.FC = () => {
               <div className={`w-10 h-10 rounded-xl ${service.iconBg} flex items-center justify-center ${service.iconColor} mb-4`}>
                 {service.icon}
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1.5 font-display">{t(service.titleKey)}</h3>
+              <h3 className="text-sm font-semibold text-white mb-1.5 font-display">
+                {/* Stretched link: the whole card is clickable, the accessible name stays the title. */}
+                <Link to={detailPathFor(service.id)} className="after:absolute after:inset-0 hover:text-violet-200">{t(service.titleKey)}</Link>
+              </h3>
               <p className="text-xs text-gray-400 leading-relaxed">{t(service.descriptionKey)}</p>
             </m.div>
           ))}
@@ -66,7 +73,9 @@ const HomeServices: React.FC = () => {
                 {t('home.services.hardware.badge')}
               </span>
             </div>
-            <h3 className="text-sm font-semibold text-white mb-1.5 font-display">{t('home.services.hardware.title')}</h3>
+            <h3 className="text-sm font-semibold text-white mb-1.5 font-display">
+              <Link to={IT_SERVICE_PATH} className="after:absolute after:inset-0 hover:text-orange-200">{t('home.services.hardware.title')}</Link>
+            </h3>
             <p className="text-xs text-gray-400 leading-relaxed">{t('home.services.hardware.description')}</p>
           </m.div>
         </div>

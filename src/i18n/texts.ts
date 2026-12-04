@@ -9,13 +9,11 @@ const texts: Record<string, string> = {
   
   // Hero Section
   'hero.badge': 'Profesionální vývojová řešení — Brno & ČR',
-  'hero.title.line1': 'Weby a e-shopy pro malé firmy',
-  'hero.title.line2': 'v Brně a okolí',
-  'hero.subtitle': 'Jsem Marek a pomáhám živnostníkům a malým firmám z Brna a Jihomoravského kraje. Postavím vám web nebo e-shop, který je rychlý, funguje na mobilu a najdou vás přes něj na Googlu.\nV IT jsem 15 let: hardware, servery pro HP/HPE a elektronika pro automotive, posledních 5 let programuji. Web, e-shop i IT servis tak máte od jednoho člověka, který rozumí technice i kódu. A za vámi přijedu.',
+  'hero.title.line1': 'Weby, e-shopy a IT služby',
+  'hero.title.line2': 'pro firmy a živnostníky v Brně a okolí',
+  'hero.subtitle': 'Postavím vám web nebo e-shop, přes který vás zákazníci najdou a rovnou se ozvou. Naprogramuji systém na míru, který nahradí tabulky a papíry, a postarám se i o vaše počítače. Všechno s jedním člověkem, napřímo a osobně.',
   'hero.cta.services': 'Co pro vás udělám',
   'hero.cta.start': 'Audit webu zdarma',
-  'hero.stats.projects': 'Dokončených projektů',
-  'hero.stats.experience': 'Let programování',
   
   // Services Section
   'services.badge': 'Naše služby',
@@ -217,8 +215,8 @@ const texts: Record<string, string> = {
   'finalcta.cta': 'Napište mi',
 
   // SEO — titulky a popisky pro jednotlivé stránky
-  'seo.home.title': 'Weby a e-shopy pro malé firmy v Brně | Smooth Development',
-  'seo.home.description': 'Weby na míru, e-shopy (Shoptet, PrestaShop), webové aplikace, AI integrace a IT servis pro malé firmy a živnostníky v Brně a Jihomoravském kraji. Audit webu zdarma.',
+  'seo.home.title': 'Weby, e-shopy a IT služby pro firmy v Brně | Smooth Development',
+  'seo.home.description': 'Weby, e-shopy, systémy na míru a IT služby pro firmy a živnostníky v Brně a okolí. Všechno s jedním člověkem, napřímo a osobně. Audit webu zdarma.',
   'seo.services.title': 'Služby: weby, e-shopy, aplikace, AI a IT servis | Smooth Development Brno',
   'seo.services.description': 'Weby na míru, e-shopy na Shoptetu a PrestaShopu, webové aplikace a systémy, AI integrace pro firmy a IT servis a opravy PC. Brno a Jihomoravský kraj.',
   'seo.about.title': 'O nás: Marek a Marcelka, weby a IT servis z Brna | Smooth Development',
@@ -282,8 +280,12 @@ const texts: Record<string, string> = {
   'seo.audit.description': 'Projdu váš web a pošlu 5 konkrétních doporučení: rychlost, mobil, SEO, Google a kontakt. Zdarma a bez závazku, pro firmy z Brna a okolí.',
   'seo.privacy.title': 'Ochrana osobních údajů | Smooth Development',
   'seo.privacy.description': 'Jak zpracovávám osobní údaje z kontaktního formuláře a formuláře auditu webu: účel, doba uložení a vaše práva.',
-  'hero.stats.it': 'Let v IT',
   'about.contract': 'Zakázky přebírá, smlouvy uzavírá a fakturuje Marek Hladký (OSVČ, IČO 30192994). Marcelka se na projektech podílí.',
+  'hero.trust.it': '15 let v IT',
+  'hero.trust.projects': '50+ projektů',
+  'hero.trust.response': 'Odpověď do 1 pracovního dne',
+  'services.more': 'Více o službě',
+  'services.section.hardware.more': 'Ceník IT servisu',
 };
 
 export const t = (key: string): string => texts[key] || key;

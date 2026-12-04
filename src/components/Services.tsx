@@ -5,6 +5,11 @@ import { ArrowRight, Layers, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
 import { softwareServices, hardwareServices, type ServiceItem } from '../data/services';
+import { SERVICE_PAGES } from '../data/servicePages';
+
+// Software cards link to their own landing page (/sluzby/<slug>); /sluzby is the hub.
+const detailPathFor = (id: string) => SERVICE_PAGES.find((p) => p.contactService === id && !p.priceList)?.path;
+const IT_SERVICE_PATH = SERVICE_PAGES.find((p) => p.priceList)?.path ?? '/sluzby';
 
 
 type Filter = 'all' | 'software' | 'hardware';
@@ -16,7 +21,7 @@ const cardCtaClass = '-mx-2 -my-2 px-2 py-2 inline-flex items-center gap-1 text-
 // Every card — software or hardware — shares one anatomy (icon, title, description, optional
 // feature pills, price, CTA) so the two categories read as one coherent system, distinguished
 // only by their color temperature and the two premium items' badge/border.
-const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }> = ({ service, t }) => (
+const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string; detailPath?: string }> = ({ service, t, detailPath }) => (
   <m.div
     className="relative overflow-hidden rounded-2xl shimmer-card group"
     style={{
@@ -46,7 +51,11 @@ const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }
       </div>
 
       <h3 className="text-base sm:text-lg font-semibold text-white mb-2.5 font-display">
-        {t(service.titleKey)}
+        {detailPath ? (
+          <Link to={detailPath} className="hover:text-violet-200 transition-colors">{t(service.titleKey)}</Link>
+        ) : (
+          t(service.titleKey)
+        )}
       </h3>
       <p className="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
         {t(service.descriptionKey)}
@@ -61,6 +70,13 @@ const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }
             </li>
           ))}
         </ul>
+      )}
+
+      {detailPath && (
+        <Link to={detailPath} className={`${cardCtaClass} self-start mb-4 text-violet-300 hover:text-violet-200 hover:bg-white/5`}>
+          {t('services.more')}
+          <ArrowRight className="w-3 h-3" />
+        </Link>
       )}
 
       <div className="flex items-center justify-between gap-3 pt-2 mt-auto border-t border-white/[0.06]">
@@ -149,7 +165,7 @@ const Services: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {softwareServices.map((service) => (
-                <ServiceCard key={service.id} service={service} t={t} />
+                <ServiceCard key={service.id} service={service} t={t} detailPath={detailPathFor(service.id)} />
               ))}
             </div>
           </section>
@@ -174,7 +190,12 @@ const Services: React.FC = () => {
                 {t('services.section.hardware.title')}
               </h2>
             </div>
-            <p className="text-sm text-gray-400 mb-6 sm:pl-12">{t('services.section.hardware.subtitle')}</p>
+            <p className="text-sm text-gray-400 mb-6 sm:pl-12">
+              {t('services.section.hardware.subtitle')}{' '}
+              <Link to={IT_SERVICE_PATH} className="inline-flex items-center gap-1 text-orange-300 hover:text-orange-200 underline underline-offset-2">
+                {t('services.section.hardware.more')}
+              </Link>
+            </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {hardwareServices.map((service) => (

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PAGE_ROUTES, SITE_URL } from '../routes';
+import { PAGE_ROUTES, SITE_URL, routeTitle, routeDescription } from '../routes';
 import { t } from '../i18n/texts';
 
 interface SEOOptions {
@@ -49,5 +49,5 @@ function setCanonical(href: string) {
 export function usePageSEO(path: string) {
   const route = PAGE_ROUTES.find((r) => r.path === path);
   if (!route) throw new Error(`usePageSEO: unknown route ${path}`);
-  useSEO({ title: t(route.seoTitleKey), description: t(route.seoDescriptionKey), path });
+  useSEO({ title: routeTitle(route, t), description: routeDescription(route, t), path });
 }

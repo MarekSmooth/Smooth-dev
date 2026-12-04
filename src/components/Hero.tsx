@@ -1,178 +1,83 @@
-import React, { useRef, useState } from 'react';
-import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { t } from '../i18n/texts';
+import { PATHS } from '../routes';
 import ShaderBackground from './ShaderBackground';
 
-const HERO_TITLE_MAX = 72; // px — matches the old clamp() ceiling
-const HERO_TITLE_MIN = 26; // px — below this we let the line wrap instead of shrinking further
+const TRUST_KEYS = ['hero.trust.it', 'hero.trust.projects', 'hero.trust.response'];
 
-const Hero: React.FC = () => {
+const Hero: React.FC = () => (
+  // svh (small viewport height), not dvh — dvh recalculates the moment the mobile browser's
+  // address bar starts collapsing on the user's first scroll touch, which resizes this section
+  // mid-gesture. svh stays fixed to the smallest possible viewport.
+  <section className="min-h-svh flex items-center bg-[#030712] pt-24 pb-12 md:pb-16 relative overflow-hidden">
+    <ShaderBackground className="absolute inset-0 w-full h-full opacity-90 sm:opacity-70" />
 
+    {/* Gradient overlays — keep the shader visible up top, guarantee text contrast lower down */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          'linear-gradient(to bottom, rgba(3,7,18,0.88) 0%, rgba(3,7,18,0.3) 30%, rgba(3,7,18,0.55) 55%, rgba(3,7,18,0.96) 100%)',
+      }}
+    />
 
-  // Each line must stay on its own row at any viewport width. A vw-based clamp() can't guarantee
-  // that — it doesn't know how long the text is. Instead, measure both lines' natural width at a
-  // reference size via canvas (using the element's own computed font, so weight/family fallbacks
-  // match exactly what's rendered) and pick the largest font size that still lets the wider of the
-  // two fit the container. Falls back to natural wrapping only if even the minimum can't fit,
-  // rather than shrinking to illegible text or overflowing horizontally on very narrow screens.
-  const containerRef = useRef<HTMLDivElement>(null);
-  const line1Ref = useRef<HTMLSpanElement>(null);
-  const line2Ref = useRef<HTMLSpanElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  // null until measured in the browser: the prerendered HTML (and the first paint, before JS)
-  // uses a CSS clamp() approximation, so the title is sensibly sized even before hydration.
-  const [titleFit, setTitleFit] = useState<{ fontSize: number; nowrap: boolean } | null>(null);
+    <div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" />
+    <div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-cyan-500/10 animate-pulse-slow" style={{ animationDelay: '2s' }} />
 
-  const line1Text = t('hero.title.line1');
-  const line2Text = t('hero.title.line2');
+    <div
+      className="absolute inset-0 opacity-[0.03]"
+      style={{
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+      }}
+    />
 
-  useIsomorphicLayoutEffect(() => {
-    const container = containerRef.current;
-    const line1 = line1Ref.current;
-    const line2 = line2Ref.current;
-    if (!container || !line1 || !line2) return;
+    <div className="max-w-6xl mx-auto px-5 sm:px-6 w-full relative z-10">
+      <div className="max-w-4xl">
+        {/* Pure CSS sizing, so the prerendered HTML and the hydrated page look identical. The
+            second line is long, so it wraps naturally on phones instead of being forced onto one row. */}
+        <h1 className="font-black mb-5 sm:mb-7 leading-[1.08] tracking-tightest font-display text-[clamp(2rem,6.2vw,4.25rem)] text-balance">
+          <span className="text-white block">{t('hero.title.line1')}</span>
+          <span className="text-gradient block">{t('hero.title.line2')}</span>
+        </h1>
 
-    const measure = () => {
-      const containerWidth = container.clientWidth;
-      if (!containerWidth) return;
+        <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 sm:mb-10 max-w-2xl leading-relaxed">
+          {t('hero.subtitle')}
+        </p>
 
-      if (!canvasRef.current) canvasRef.current = document.createElement('canvas');
-      const ctx = canvasRef.current.getContext('2d');
-      if (!ctx) return;
-
-      const REF_SIZE = 200;
-      let smallestFit = HERO_TITLE_MAX;
-
-      for (const el of [line1, line2]) {
-        if (!el.textContent) continue;
-        const computed = getComputedStyle(el);
-        ctx.font = `${computed.fontStyle} ${computed.fontWeight} ${REF_SIZE}px ${computed.fontFamily}`;
-        const width = ctx.measureText(el.textContent).width;
-        const fitted = (containerWidth / width) * REF_SIZE * 0.94; // safety margin for kerning/sub-pixel drift
-        smallestFit = Math.min(smallestFit, fitted);
-      }
-
-      setTitleFit({
-        fontSize: Math.max(HERO_TITLE_MIN, Math.min(HERO_TITLE_MAX, smallestFit)),
-        nowrap: smallestFit >= HERO_TITLE_MIN,
-      });
-    };
-
-    measure();
-    // Re-measure once the Space Grotesk webfont has actually swapped in. `document.fonts.ready`
-    // alone isn't enough — it resolves as soon as nothing else happens to be loading, which can
-    // be immediately, before this exact weight has ever been requested. Explicitly loading the
-    // precise font spec we're about to measure guarantees we wait for the right resource, so we
-    // never compute a size that fits the fallback font but overflows once the real one renders.
-    const computed = getComputedStyle(line1);
-    const fontSpec = `${computed.fontStyle} ${computed.fontWeight} 16px ${computed.fontFamily}`;
-    if (document.fonts) {
-      Promise.all([document.fonts.load(fontSpec), document.fonts.ready]).then(measure);
-    }
-    const ro = new ResizeObserver(measure);
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, [line1Text, line2Text]);
-
-  return (
-    // svh (small viewport height), not dvh — dvh recalculates the moment the mobile browser's
-    // address bar starts collapsing on the user's first scroll touch, which resizes this section
-    // (and the content within it) mid-gesture. svh stays fixed to the smallest possible viewport
-    // (toolbar fully shown) so it never recalculates after first paint.
-    <section className="min-h-svh flex items-center bg-[#030712] pt-24 pb-12 md:pb-16 relative overflow-hidden">
-      {/* Shader background */}
-      <ShaderBackground className="absolute inset-0 w-full h-full opacity-90 sm:opacity-70" />
-
-      {/* Gradient overlays — keep the shader visible up top, guarantee text contrast lower down */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(3,7,18,0.88) 0%, rgba(3,7,18,0.3) 30%, rgba(3,7,18,0.55) 55%, rgba(3,7,18,0.96) 100%)',
-        }}
-      />
-
-      {/* Ambient orbs */}
-      <div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" />
-      <div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-cyan-500/10 animate-pulse-slow" style={{ animationDelay: '2s' }} />
-
-      {/* Grid dot overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 w-full relative z-10">
-        <div
-          ref={containerRef}
-          className="max-w-5xl"
-        >
-          {/* Main Heading — a longer, keyword-carrying phrase than the old "Smooth Development"
-              brand lockup, so the max size comes down from 96px to keep it from overwhelming the
-              hero at wide viewports (the brand name itself still lives in the header logo). Font
-              size is fitted at runtime (see the effect above) so each line always stays on its own
-              row instead of internally wrapping into a third line. */}
-          <h1
-            className="font-black mb-4 sm:mb-6 leading-[1.05] tracking-tightest font-display"
-            style={{ fontSize: titleFit ? `${titleFit.fontSize}px` : `clamp(${HERO_TITLE_MIN}px, 6.4vw, ${HERO_TITLE_MAX}px)` }}
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-7 sm:mb-8">
+          <Link
+            to={PATHS.services}
+            className="btn-gradient group justify-center sm:justify-start rounded-md"
+            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
-            <span ref={line1Ref} className={`text-white block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line1Text}</span>
-            <span ref={line2Ref} className={`text-gradient block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line2Text}</span>
-          </h1>
-
-          {/* Subtitle — whitespace-pre-line so the \n line breaks in the translation string
-              actually render instead of collapsing into a single wrapped paragraph. */}
-          <p
-            className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 sm:mb-12 max-w-2xl leading-relaxed whitespace-pre-line"
+            <span>{t('hero.cta.services')}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+          </Link>
+          <Link
+            to={PATHS.audit}
+            className="btn-outline group justify-center sm:justify-start rounded-md"
+            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
-            {t('hero.subtitle')}
-          </p>
-
-          {/* CTA Buttons */}
-          <div
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12 sm:mb-20"
-          >
-            <Link
-              to="/sluzby"
-              className="btn-gradient group justify-center sm:justify-start rounded-md"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-            >
-              <span>{t('hero.cta.services')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-            </Link>
-            <Link
-              to="/audit-webu"
-              className="btn-outline group justify-center sm:justify-start rounded-md"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-            >
-              <span>{t('hero.cta.start')}</span>
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div
-            className="grid grid-cols-3 gap-4 sm:gap-12 pt-6 sm:pt-8 border-t border-white/[0.07]"
-          >
-            {[
-              { value: '50+', label: t('hero.stats.projects') },
-              { value: '5+', label: t('hero.stats.experience') },
-              { value: '15', label: t('hero.stats.it') },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl sm:text-3xl font-bold text-white font-display">{stat.value}</div>
-                <div className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest mt-1 leading-tight">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+            <span>{t('hero.cta.start')}</span>
+          </Link>
         </div>
+
+        {/* Trust line — replaces the former three-number stats block */}
+        {/* A bullet before every item (not separators between them), so the line wraps cleanly on phones. */}
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-base text-gray-300">
+          {TRUST_KEYS.map((key) => (
+            <li key={key} className="flex items-center gap-2">
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0" />
+              <span>{t(key)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;

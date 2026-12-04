@@ -5,8 +5,9 @@ import { renderToReadableStream } from 'react-dom/server.browser';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 
-export { PAGE_ROUTES, NOT_FOUND_ROUTE, LEGACY_REDIRECTS, SITE_URL } from './routes';
+export { PAGE_ROUTES, NOT_FOUND_ROUTE, LEGACY_REDIRECTS, SITE_URL, routeTitle, routeDescription } from './routes';
 export { t } from './i18n/texts';
+export { structuredDataFor } from './lib/structuredData';
 
 /**
  * Renders one URL to HTML for the build-time prerender. Waits for every lazy route chunk

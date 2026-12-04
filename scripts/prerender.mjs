@@ -14,7 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 
-const { render, PAGE_ROUTES, NOT_FOUND_ROUTE, SITE_URL, t } = await import(
+const { render, PAGE_ROUTES, NOT_FOUND_ROUTE, SITE_URL, t, routeTitle, routeDescription, structuredDataFor } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 );
 
@@ -37,7 +37,11 @@ const escapeAttr = (value) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeText = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function headFor({ title, description, url, noindex }) {
+// `<` escaped so no string inside the JSON can close the <script> element early.
+const jsonLdTag = (data) =>
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+function headFor({ title, description, url, noindex, structuredData = [] }) {
   const tags = [
     `<title>${escapeText(title)}</title>`,
     `<meta name="description" content="${escapeAttr(description)}" />`,
@@ -47,6 +51,7 @@ function headFor({ title, description, url, noindex }) {
     url ? `<meta property="og:url" content="${url}" />` : '',
     `<meta name="twitter:title" content="${escapeAttr(title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(description)}" />`,
+    ...structuredData.map(jsonLdTag),
   ];
   return tags.filter(Boolean).join('\n    ');
 }
@@ -57,17 +62,18 @@ async function prerender(path, outFile, { noindex = false } = {}, route) {
   if (/[�\u0000]/.test(appHtml)) throw new Error(`prerender: ${path} contains broken characters`);
 
   const head = headFor({
-    title: t(route.seoTitleKey),
-    description: t(route.seoDescriptionKey),
+    title: routeTitle(route, t),
+    description: routeDescription(route, t),
     url: noindex ? null : `${SITE_URL}${path}`,
     noindex,
+    structuredData: noindex ? [] : structuredDataFor(path),
   });
   const html = template.replace(SEO_BLOCK, head).replace(ROOT_DIV, `<div id="root">${appHtml}</div>`);
 
   const target = join(distDir, outFile);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);
-  console.log(`  ${path.padEnd(12)} → dist/${outFile.replace(/\\/g, '/')} (${(html.length / 1024).toFixed(1)} kB)`);
+  console.log(`  ${path.padEnd(26)} → dist/${outFile.replace(/\\/g, '/')} (${(html.length / 1024).toFixed(1)} kB)`);
 }
 
 console.log('Prerendering:');

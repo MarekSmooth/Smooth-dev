@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import { PATHS } from './routes';
+import { SERVICE_PAGES } from './data/servicePages';
 
 // Only the homepage ships in the main bundle — it's what mobile visitors land on first.
 // Every other route loads on demand, so first load doesn't pay for pages the visitor may never open.
@@ -16,6 +17,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const MarekPage = lazy(() => import('./pages/MarekPage'));
 const AuditPage = lazy(() => import('./pages/AuditPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 
 // A client-side route change keeps the previous page's scroll position, so a link clicked
 // near the bottom of one page would open the next page near its bottom. Start each new page
@@ -75,6 +77,9 @@ function App() {
           <Route path={PATHS.contact} element={<ContactPage />} />
           <Route path={PATHS.audit} element={<AuditPage />} />
           <Route path={PATHS.privacy} element={<PrivacyPage />} />
+          {SERVICE_PAGES.map((page) => (
+            <Route key={page.path} path={page.path} element={<ServiceDetailPage />} />
+          ))}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -161,7 +161,7 @@ const Hero: React.FC = () => {
             {[
               { value: '50+', label: t('hero.stats.projects') },
               { value: '5+', label: t('hero.stats.experience') },
-              { value: '24/7', label: t('hero.stats.support') },
+              { value: '15', label: t('hero.stats.it') },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="text-2xl sm:text-3xl font-bold text-white font-display">{stat.value}</div>

@@ -35,9 +35,14 @@ const About: React.FC = () => {
             </h1>
 
             <p
-              className="text-base sm:text-lg text-gray-400 mb-8 max-w-lg leading-relaxed"
+              className="text-base sm:text-lg text-gray-400 mb-5 max-w-lg leading-relaxed whitespace-pre-line"
             >
               {t('about.description')}
+            </p>
+
+            {/* Who the contracting party is (two people work on projects, one sole trader signs). */}
+            <p className="text-sm text-gray-300 mb-8 max-w-lg leading-relaxed border-l-2 border-violet-500/50 pl-4">
+              {t('about.contract')}
             </p>
 
             {/* Features */}

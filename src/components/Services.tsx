@@ -106,7 +106,7 @@ const Services: React.FC = () => {
             {t('services.title')}
           </h1>
           <p
-            className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed"
+            className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed whitespace-pre-line"
           >
             {t('services.subtitle')}
           </p>

@@ -50,16 +50,31 @@ const PrivacyPage: React.FC = () => {
         </p>
 
         <h2 className={H2}>Kdo k údajům má přístup</h2>
-        <p className={P}>Údaje vidím jen já. Technicky mi s nimi pomáhají tito zpracovatelé:</p>
-        <ul className={UL}>
-          <li><strong className="text-white">Web3Forms</strong>: služba, která zprávu z formuláře doručí na můj e-mail.</li>
-          <li><strong className="text-white">Netlify</strong>: hosting webu; při návštěvě zpracovává technické údaje, jako je IP adresa.</li>
-          <li><strong className="text-white">Poskytovatel mé e-mailové schránky</strong>: zprávy se ukládají v mém e-mailu.</li>
-        </ul>
         <p className={P}>
-          Někteří z nich mohou údaje zpracovávat i mimo EU (např. v USA). V takovém případě se předání
-          řídí pravidly GDPR, typicky standardními smluvními doložkami schválenými Evropskou komisí.
+          Údaje nikomu neprodávám ani nepředávám k marketingu. Technicky mi s nimi pomáhají tito
+          zpracovatelé:
         </p>
+        <ul className={UL}>
+          <li>
+            <strong className="text-white">Web3Forms</strong> (Web3Creative, Kerala, Indie): služba, která
+            zprávu z formuláře zpracuje a přepošle na můj e-mail. Odeslané údaje neukládá. Sídlí mimo EU;
+            předání se řídí její{' '}
+            <a href="https://web3forms.com/dpa" className="text-violet-300 underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+              smlouvou o zpracování osobních údajů (DPA)
+            </a>
+            .
+          </li>
+          <li>
+            <strong className="text-white">FORPSI (INTERNET CZ, a.s., Česká republika)</strong>: provozovatel
+            mé e-mailové schránky, ve které jsou zprávy uložené.
+          </li>
+          <li>
+            <strong className="text-white">Netlify, Inc. (USA)</strong>: hosting webu. Při každé návštěvě
+            zpracovává technické údaje, jako je IP adresa a záznamy o přístupu (logy). Sídlí mimo EU;
+            předání do USA probíhá na základě rámce EU-US Data Privacy Framework, ve kterém je Netlify
+            certifikován.
+          </li>
+        </ul>
 
         <h2 className={H2}>Cookies</h2>
         <p className={P}>Web nepoužívá reklamní ani analytické cookies, proto po vás nechce souhlas s cookies.</p>

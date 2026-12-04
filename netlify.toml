@@ -30,3 +30,9 @@
   to = "/kontakt"
   status = 301
   force = true
+
+# Vite fingerprints everything in /assets (hash in the file name), so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

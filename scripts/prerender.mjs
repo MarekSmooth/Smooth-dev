@@ -18,7 +18,14 @@ const { render, PAGE_ROUTES, NOT_FOUND_ROUTE, SITE_URL, t } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 );
 
-const template = await readFile(join(distDir, 'index.html'), 'utf8');
+// Inline the (single, ~8 kB gzipped) stylesheet: one less render-blocking request before
+// first paint, which matters most on slow mobile connections.
+let template = await readFile(join(distDir, 'index.html'), 'utf8');
+const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (cssLink) {
+  const css = await readFile(join(distDir, cssLink[1]), 'utf8');
+  template = template.replace(cssLink[0], () => `<style>${css}</style>`);
+}
 
 const SEO_BLOCK = /<!--seo:start[\s\S]*?<!--seo:end-->/;
 const ROOT_DIV = '<div id="root"></div>';

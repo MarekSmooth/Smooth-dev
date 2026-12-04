@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { portfolioImage } from '../lib/images';
@@ -68,7 +68,7 @@ const MadeBySmoothPage: React.FC = () => {
           </div>
 
           {/* Filters */}
-          <motion.div
+          <m.div
             className="flex flex-wrap gap-2 mb-10 sm:mb-12"
             animate={{ opacity: 1, y: 0 }}
           >
@@ -85,7 +85,7 @@ const MadeBySmoothPage: React.FC = () => {
                 {t(filter.labelKey)}
               </button>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Projects */}
           <div className="space-y-4 sm:space-y-6 mb-12 sm:mb-16">
@@ -103,7 +103,7 @@ const MadeBySmoothPage: React.FC = () => {
                     <span className="flex-1 h-px bg-white/10" />
                   </div>
                 )}
-              <motion.div
+              <m.div
                 className="group relative rounded-2xl overflow-hidden"
                 style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
                 whileHover={{ y: -3, transition: SPRING_SNAPPY }}
@@ -123,9 +123,9 @@ const MadeBySmoothPage: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                       <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                        <span className="text-[11px] text-gray-500">{project.domain}</span>
+                        <span className="text-[11px] text-gray-400">{project.domain}</span>
                       </div>
-                      <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />
+                      <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />
                     </div>
                     <div className="relative flex-1 overflow-hidden">
                       <img
@@ -145,7 +145,7 @@ const MadeBySmoothPage: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                       <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                       <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                        <span className="text-[11px] text-gray-500">{project.domain}</span>
+                        <span className="text-[11px] text-gray-400">{project.domain}</span>
                       </div>
                     </div>
                     <div className="relative flex-1 overflow-hidden">
@@ -192,7 +192,7 @@ const MadeBySmoothPage: React.FC = () => {
 
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                   style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.25)' }} />
-              </motion.div>
+              </m.div>
               </React.Fragment>
               );
             })}

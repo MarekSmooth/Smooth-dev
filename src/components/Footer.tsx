@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
               href="https://www.facebook.com/people/Smooth-Development/61591219212769/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-500 hover:text-white transition-all duration-200"
+              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
               aria-label="Facebook"
             >
               <Facebook className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ const Footer: React.FC = () => {
               href="https://www.instagram.com/smooth_development/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-500 hover:text-white transition-all duration-200"
+              className="w-11 h-11 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="w-3.5 h-3.5" />
@@ -74,9 +74,9 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Copyright — last on mobile (below everything); centered between the side groups on desktop */}
-          <p className="order-4 text-gray-600 text-xs text-center lg:hidden">© {COPYRIGHT_YEAR} Smooth Development</p>
+          <p className="order-4 text-gray-400 text-xs text-center lg:hidden">© {COPYRIGHT_YEAR} Smooth Development</p>
           <div className="hidden lg:flex lg:order-3 lg:flex-1 lg:items-center lg:justify-center lg:min-w-0">
-            <p className="text-gray-600 text-xs whitespace-nowrap">© {COPYRIGHT_YEAR} Smooth Development</p>
+            <p className="text-gray-400 text-xs whitespace-nowrap">© {COPYRIGHT_YEAR} Smooth Development</p>
           </div>
         </div>
 

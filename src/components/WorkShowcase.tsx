@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { portfolioImage } from '../lib/images';
@@ -31,7 +31,7 @@ const WorkShowcase: React.FC = () => {
             const isClickable = project.url !== '#';
             const domain = isClickable ? project.url.replace(/^https?:\/\//, '').replace(/^www\./, '') : '';
             return (
-              <motion.div
+              <m.div
                 key={i}
                 className={`group relative rounded-2xl overflow-hidden${isClickable ? ' cursor-pointer' : ' cursor-default'}`}
                 style={{
@@ -49,9 +49,9 @@ const WorkShowcase: React.FC = () => {
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                   <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                   <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                    <span className="text-[11px] text-gray-500">{domain}</span>
+                    <span className="text-[11px] text-gray-400">{domain}</span>
                   </div>
-                  {isClickable && <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />}
+                  {isClickable && <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />}
                 </div>
 
                 {/* Screenshot */}
@@ -86,7 +86,7 @@ const WorkShowcase: React.FC = () => {
                     style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.3)' }}
                   />
                 )}
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

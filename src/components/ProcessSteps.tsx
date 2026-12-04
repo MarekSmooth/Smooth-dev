@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
-import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
+import { m, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MessageCircle, FileSignature, Palette, Code2, Search, Rocket, LifeBuoy } from 'lucide-react';
 import { t } from '../i18n/texts';
 
@@ -230,7 +230,25 @@ const ProcessSteps: React.FC = () => {
             "available width" is measured against its containing block's own box, not the
             viewport, so a narrow containerRef here was squeezing their text into single-word
             wrapping regardless of any max-w-[...] class. */}
-        <div ref={containerRef} className="relative max-w-2xl sm:max-w-[820px] lg:max-w-[1100px]">
+        {/* Phones: a plain vertical list. All seven steps are in the prerendered HTML and nothing
+            is positioned off the curve, so no text gets clipped at 320–430 px. */}
+        <ol className="sm:hidden space-y-6">
+          {steps.map((step) => (
+            <li key={step.title} className="grid grid-cols-[48px_1fr] gap-x-4 items-start">
+              <div className="relative w-12 h-12 rounded-2xl ring-1 ring-white/10 flex items-center justify-center overflow-hidden">
+                <div className={`absolute inset-0 ${step.bg}`} />
+                <span className={`relative ${step.color} flex items-center justify-center`}>{step.icon}</span>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-1 font-display">{step.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        {/* sm and up: the scroll-drawn curve layout. */}
+        <div ref={containerRef} className="relative hidden sm:block max-w-2xl sm:max-w-[820px] lg:max-w-[1100px]">
           {/* Decorative curve: faint static track behind, scroll-drawn gradient stroke in front, travelling glow dot on top — all behind the icons (z-0) */}
           <div
             className="absolute left-0 w-[130px] sm:w-[600px] lg:w-[880px] pointer-events-none z-0"
@@ -266,7 +284,7 @@ const ProcessSteps: React.FC = () => {
                 clipPath="url(#processCurveReveal)"
               />
             </svg>
-            <motion.div
+            <m.div
               className="absolute top-0 left-0 w-3 h-3 rounded-full bg-white"
               style={{ transform: dotTransform, opacity: dotOpacity, boxShadow: '0 0 16px 4px rgba(167,139,250,0.7)' }}
             />
@@ -275,7 +293,7 @@ const ProcessSteps: React.FC = () => {
           {/* Step 1 is the only one left in normal document flow at the top — it's what anchors
               the rail's top measurement and the curve's start point. */}
           <div className="relative grid grid-cols-[48px_1fr] sm:grid-cols-[56px_1fr] gap-x-5 sm:gap-x-6">
-            <motion.div
+            <m.div
               ref={firstIconRef}
               className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ring-1 ring-white/10 flex items-center justify-center overflow-hidden"
               style={{ gridColumn: 1, gridRow: 1 }}
@@ -287,7 +305,7 @@ const ProcessSteps: React.FC = () => {
               <div className="absolute inset-0 bg-[#030712]" />
               <div className={`absolute inset-0 ${steps[0].bg}`} />
               <span className={`relative ${steps[0].color} flex items-center justify-center`}>{steps[0].icon}</span>
-            </motion.div>
+            </m.div>
             <div
               className="mt-[-14px] sm:mt-[-34px]"
               style={{ gridColumn: 2, gridRow: 1, marginLeft: 0 }}
@@ -314,7 +332,7 @@ const ProcessSteps: React.FC = () => {
                   className="absolute z-10"
                   style={{ left: point.x, top: point.y, transform: 'translate(-50%, -50%)' }}
                 >
-                  <motion.div
+                  <m.div
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ring-1 ring-white/10 flex items-center justify-center overflow-hidden relative"
                     initial={{ opacity: 0, scale: 0.6 }}
                     whileInView={{ opacity: 1, scale: 1 }}
@@ -324,7 +342,7 @@ const ProcessSteps: React.FC = () => {
                     <div className="absolute inset-0 bg-[#030712]" />
                     <div className={`absolute inset-0 ${step.bg}`} />
                     <span className={`relative ${step.color} flex items-center justify-center`}>{step.icon}</span>
-                  </motion.div>
+                  </m.div>
                 </div>
                 <div
                   className="absolute z-10 max-w-[220px] sm:max-w-xs text-left"

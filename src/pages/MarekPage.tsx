@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
@@ -218,7 +218,7 @@ const MarekPage: React.FC = () => {
       {/* Top bar — wordmark + anchor nav, no Smooth Development branding */}
       <header className="fixed w-full top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-xl">
         <div className="absolute bottom-0 left-0 right-0 h-px bg-white/[0.06]" />
-        <motion.div
+        <m.div
           className="absolute bottom-0 left-0 h-px w-full origin-left"
           style={{ scaleX: progressScaleX, background: 'linear-gradient(90deg, #7c3aed, #22d3ee)' }}
         />
@@ -253,8 +253,8 @@ const MarekPage: React.FC = () => {
 
       {/* Hero */}
       <section ref={heroRef} className="min-h-svh flex items-center pt-16 pb-16 relative overflow-hidden">
-        <motion.div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" style={{ y: orbY1 }} />
-        <motion.div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 animate-pulse-slow" style={{ y: orbY2, animationDelay: '2s' }} />
+        <m.div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" style={{ y: orbY1 }} />
+        <m.div className="orb absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 animate-pulse-slow" style={{ y: orbY2, animationDelay: '2s' }} />
 
         <div className="max-w-5xl mx-auto px-5 sm:px-6 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
@@ -301,7 +301,7 @@ const MarekPage: React.FC = () => {
 
             {/* Portrait — gradient ring + ambient glow, photo itself stays still to keep a
                 professional read (a bobbing headshot undercuts a quality-systems credibility pitch) */}
-            <motion.div
+            <m.div
               className="order-1 lg:order-2 flex justify-center lg:justify-end"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -326,7 +326,7 @@ const MarekPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -336,7 +336,7 @@ const MarekPage: React.FC = () => {
         <div className="orb absolute top-0 right-0 w-[350px] h-[350px] bg-violet-600/10 animate-pulse-slow" />
         <div className="max-w-3xl mx-auto relative z-10">
           <div className="flex gap-5 sm:gap-7">
-            <motion.div
+            <m.div
               className="hidden sm:block w-1 rounded-full flex-shrink-0"
               style={{ background: 'linear-gradient(to bottom, #7c3aed, rgba(34,211,238,0.3))', transformOrigin: 'top' }}
               initial={{ scaleY: 0 }}
@@ -373,7 +373,7 @@ const MarekPage: React.FC = () => {
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            <motion.div
+            <m.div
               className="group glass rounded-2xl p-6 sm:p-8"
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
@@ -389,9 +389,9 @@ const MarekPage: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               className="group glass rounded-2xl p-6 sm:p-8"
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
@@ -407,7 +407,7 @@ const MarekPage: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -498,7 +498,7 @@ const MarekPage: React.FC = () => {
                 : null;
 
               return (
-                <motion.div
+                <m.div
                   key={project.title}
                   className="group relative rounded-2xl overflow-hidden"
                   style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.08)' }}
@@ -520,12 +520,12 @@ const MarekPage: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
                     <span className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
                     <div className="flex-1 mx-2 px-3 py-1 rounded-md text-center truncate" style={{ background: 'rgba(0,0,0,0.3)' }}>
-                      <span className="text-[11px] text-gray-500">{domain ?? 've vývoji'}</span>
+                      <span className="text-[11px] text-gray-400">{domain ?? 've vývoji'}</span>
                     </div>
                     {project.url ? (
-                      <ExternalLink className="w-3.5 h-3.5 text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0" />
+                      <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-violet-400 transition-colors flex-shrink-0" />
                     ) : (
-                      <Wrench className="w-3.5 h-3.5 text-gray-600 flex-shrink-0" />
+                      <Wrench className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                     )}
                   </div>
 
@@ -560,7 +560,7 @@ const MarekPage: React.FC = () => {
                     className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                     style={{ boxShadow: 'inset 0 0 0 1px rgba(139,92,246,0.3)' }}
                   />
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

@@ -95,7 +95,7 @@ const Contact: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs text-gray-400 uppercase tracking-wider mb-0.5">{t('contact.email')}</div>
-                  <div className="text-white font-medium text-sm break-all">{BUSINESS.email}</div>
+                  <div className="text-white font-medium text-sm">{BUSINESS.email.split('@')[0]}@<wbr /><span className="whitespace-nowrap">{BUSINESS.email.split('@')[1]}</span></div>
                 </div>
               </a>
 
@@ -177,7 +177,7 @@ const Contact: React.FC = () => {
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
-                        className={`${inputClass} appearance-none pr-10 ${formData.service ? '' : 'text-gray-500'}`}
+                        className={`${inputClass} appearance-none pr-10 ${formData.service ? '' : 'text-gray-400'}`}
                       >
                         {SERVICE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value} className="bg-[#0d0a1a] text-white">

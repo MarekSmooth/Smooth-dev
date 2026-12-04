@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Layers, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
@@ -17,7 +17,7 @@ const cardCtaClass = '-mx-2 -my-2 px-2 py-2 inline-flex items-center gap-1 text-
 // feature pills, price, CTA) so the two categories read as one coherent system, distinguished
 // only by their color temperature and the two premium items' badge/border.
 const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }> = ({ service, t }) => (
-  <motion.div
+  <m.div
     className="relative overflow-hidden rounded-2xl shimmer-card group"
     style={{
       background: 'rgba(255,255,255,0.03)',
@@ -55,7 +55,7 @@ const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }
       {service.featureKeys && (
         <ul className="space-y-1.5 mb-5">
           {service.featureKeys.map((fk) => (
-            <li key={fk} className="flex items-center gap-2 text-xs text-gray-500">
+            <li key={fk} className="flex items-center gap-2 text-xs text-gray-400">
               <div className={`w-1 h-1 rounded-full ${service.iconColor} bg-current flex-shrink-0`} />
               {t(fk)}
             </li>
@@ -74,7 +74,7 @@ const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }
         </Link>
       </div>
     </div>
-  </motion.div>
+  </m.div>
 );
 
 const Services: React.FC = () => {
@@ -113,7 +113,7 @@ const Services: React.FC = () => {
         </div>
 
         {/* Category filter — same pill treatment as Made by Smooth's project filter */}
-        <motion.div
+        <m.div
           className="flex flex-wrap gap-2 mb-14"
           animate={{ opacity: 1, y: 0 }}
         >
@@ -132,7 +132,7 @@ const Services: React.FC = () => {
               {opt.label}
             </button>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Software section — four equal cards, no single service inflated above the rest */}
         {showSoftware && (
@@ -145,7 +145,7 @@ const Services: React.FC = () => {
                 {t('services.section.software.title')}
               </h2>
             </div>
-            <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.software.subtitle')}</p>
+            <p className="text-sm text-gray-400 mb-6 sm:pl-12">{t('services.section.software.subtitle')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {softwareServices.map((service) => (
@@ -174,7 +174,7 @@ const Services: React.FC = () => {
                 {t('services.section.hardware.title')}
               </h2>
             </div>
-            <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.hardware.subtitle')}</p>
+            <p className="text-sm text-gray-400 mb-6 sm:pl-12">{t('services.section.hardware.subtitle')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {hardwareServices.map((service) => (
@@ -185,7 +185,7 @@ const Services: React.FC = () => {
         )}
 
         {/* CTA */}
-        <motion.div
+        <m.div
           className="flex justify-center"
           animate={{ opacity: 1, y: 0 }}
         >
@@ -193,7 +193,7 @@ const Services: React.FC = () => {
             <span>{t('services.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
@@ -34,7 +34,7 @@ const HomeServices: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
           {softwareServices.map((service) => (
-            <motion.div
+            <m.div
               key={service.id}
               className="relative overflow-hidden rounded-2xl p-5"
               style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
@@ -44,13 +44,13 @@ const HomeServices: React.FC = () => {
                 {service.icon}
               </div>
               <h3 className="text-sm font-semibold text-white mb-1.5 font-display">{t(service.titleKey)}</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">{t(service.descriptionKey)}</p>
-            </motion.div>
+              <p className="text-xs text-gray-400 leading-relaxed">{t(service.descriptionKey)}</p>
+            </m.div>
           ))}
 
           {/* IT/hardware service — same card anatomy, warm palette, explicit "also available"
               badge so it reads as a bonus offering, not a fifth equal-weight core service. */}
-          <motion.div
+          <m.div
             className="relative overflow-hidden rounded-2xl p-5 col-span-2 sm:col-span-1"
             style={{ background: 'rgba(251,146,60,0.04)', border: '1px solid rgba(251,146,60,0.2)' }}
             whileHover={{ y: -3, transition: SPRING_SNAPPY }}
@@ -67,8 +67,8 @@ const HomeServices: React.FC = () => {
               </span>
             </div>
             <h3 className="text-sm font-semibold text-white mb-1.5 font-display">{t('home.services.hardware.title')}</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">{t('home.services.hardware.description')}</p>
-          </motion.div>
+            <p className="text-xs text-gray-400 leading-relaxed">{t('home.services.hardware.description')}</p>
+          </m.div>
         </div>
 
         <div

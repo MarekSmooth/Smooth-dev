@@ -24,7 +24,7 @@ export const Honeypot: React.FC<{ checked: boolean; onChange: (checked: boolean)
 );
 
 export const PrivacyNote: React.FC = () => (
-  <p className="text-xs text-gray-500 leading-relaxed">
+  <p className="text-xs text-gray-400 leading-relaxed">
     Odesláním formuláře beru na vědomí{' '}
     <Link to={PATHS.privacy} className="text-violet-300 underline underline-offset-2 hover:text-white">
       informace o zpracování osobních údajů

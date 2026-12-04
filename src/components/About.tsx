@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Users2, Star, Clock, Shield } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
@@ -51,7 +51,7 @@ const About: React.FC = () => {
                   <CheckCircle2 className="w-5 h-5 text-violet-400 mt-0.5 flex-shrink-0" />
                   <div>
                     <h2 className="font-semibold text-white text-sm mb-0.5">{feat.title}</h2>
-                    <p className="text-gray-500 text-xs sm:text-sm">{feat.desc}</p>
+                    <p className="text-gray-400 text-xs sm:text-sm">{feat.desc}</p>
                   </div>
                 </div>
               ))}
@@ -70,7 +70,7 @@ const About: React.FC = () => {
             className="grid grid-cols-2 gap-3 sm:gap-4 mt-4 lg:mt-0"
           >
             {achievements.map((item, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 className="glass-hover rounded-2xl p-4 sm:p-6 flex flex-col gap-3"
                 whileHover={{ y: -4, transition: SPRING_SNAPPY }}
@@ -80,9 +80,9 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <div className={`text-sm sm:text-base font-bold font-display ${item.color} mb-0.5`}>{item.value}</div>
-                  <div className="text-[11px] sm:text-xs text-gray-500 leading-snug">{item.label}</div>
+                  <div className="text-[11px] sm:text-xs text-gray-400 leading-snug">{item.label}</div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
 
             {/* Accent card */}

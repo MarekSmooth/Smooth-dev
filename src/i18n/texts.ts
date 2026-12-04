@@ -192,20 +192,20 @@ const texts: Record<string, string> = {
   'process.step1.title': 'Konzultace zdarma',
   'process.step1.description': 'Probereme váš nápad, cíle a rozpočet. Bez závazků.',
   'process.step2.title': 'Návrh a nabídka',
-  'process.step2.description': 'Připravíme konkrétní plán, časový odhad a kalkulaci nákladů.',
+  'process.step2.description': 'Připravím konkrétní plán, časový odhad a cenu.',
   'process.step3.title': 'Design a grafika',
-  'process.step3.description': 'Navrhneme UI/UX a vizuální podobu ještě před prvním řádkem kódu.',
+  'process.step3.description': 'Navrhnu vzhled a ovládání ještě před prvním řádkem kódu.',
   'process.step4.title': 'Vývoj',
-  'process.step4.description': 'Stavíme váš projekt s pravidelnými ukázkami postupu.',
+  'process.step4.description': 'Stavím váš projekt a průběžně vám ukazuji, jak postupuje.',
   'process.step5.title': 'Testování a SEO',
-  'process.step5.description': 'Otestujeme každou funkci a doladíme technické SEO pro lepší viditelnost ve vyhledávání.',
+  'process.step5.description': 'Otestuji každou funkci a doladím technické SEO, aby vás Google našel.',
   'process.step6.title': 'Schválení a nasazení',
-  'process.step6.description': 'Finální schválení, založení domény a nasazení do provozu.',
+  'process.step6.description': 'Po vašem schválení založím doménu a spustím web do provozu.',
   'process.step7.title': 'Zaškolení a podpora',
-  'process.step7.description': 'Zaškolíme váš tým a zůstáváme k dispozici i po spuštění.',
+  'process.step7.description': 'Ukážu vám, jak web spravovat, a zůstávám k dispozici i po spuštění.',
 
   // Homepage: Services teaser
-  'home.services.title': 'Co pro vás děláme',
+  'home.services.title': 'Co pro vás udělám',
   'home.services.subtitle': 'Weby, e-shopy, aplikace a AI na míru jsou jádro mé práce. Kromě toho opravím a nastavím počítače a notebooky.',
   'home.services.hardware.title': 'IT servis a opravy',
   'home.services.hardware.description': 'Diagnostika, čištění, upgrady a opravy PC i notebooků.',
@@ -213,8 +213,8 @@ const texts: Record<string, string> = {
   'home.services.exploreCta': 'Prozkoumat všechny služby',
 
   // Homepage: Work Showcase
-  'work.title': 'Naše práce',
-  'work.subtitle': 'Pár ukázek toho, na čem jsme nedávno pracovali.',
+  'work.title': 'Moje práce',
+  'work.subtitle': 'Pár ukázek toho, na čem jsem nedávno pracoval.',
   'work.cta': 'Zobrazit více projektů',
 
   // Homepage: Final CTA

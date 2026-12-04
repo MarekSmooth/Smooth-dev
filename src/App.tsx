@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Outlet, useLocation, useNavigationType } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -50,8 +50,12 @@ function SiteLayout() {
 
 // The router itself is supplied by the entry point: BrowserRouter in the browser (main.tsx),
 // StaticRouter during the build-time prerender (entry-server.tsx).
+// Animation code loads as a separate chunk after the page is already visible and interactive.
+const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
+
 function App() {
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <Routes>
@@ -75,6 +79,7 @@ function App() {
         </Route>
       </Routes>
     </MotionConfig>
+    </LazyMotion>
   );
 }
 

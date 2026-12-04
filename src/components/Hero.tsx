@@ -165,7 +165,7 @@ const Hero: React.FC = () => {
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="text-2xl sm:text-3xl font-bold text-white font-display">{stat.value}</div>
-                <div className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-widest mt-1 leading-tight">{stat.label}</div>
+                <div className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest mt-1 leading-tight">{stat.label}</div>
               </div>
             ))}
           </div>

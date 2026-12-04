@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Plus, Facebook, Instagram } from 'lucide-react';
 import Logo from './Logo';
 import { t } from '../i18n/texts';
@@ -77,7 +77,7 @@ const Header: React.FC = () => {
                 href="https://www.facebook.com/people/Smooth-Development/61591219212769/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
+                className="text-gray-400 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
                 aria-label="Facebook"
               >
                 <Facebook className="w-4 h-4" />
@@ -86,7 +86,7 @@ const Header: React.FC = () => {
                 href="https://www.instagram.com/smooth_development/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
+                className="text-gray-400 hover:text-white transition-colors duration-200 p-1.5 rounded-md hover:bg-white/5"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -129,7 +129,7 @@ const Header: React.FC = () => {
 
       {/* Mobile Menu — permanently mounted (never conditionally rendered) rather than mounted on
           first click, so opening it doesn't pay any first-render cost at interaction time. */}
-      <motion.div
+      <m.div
         className="fixed inset-0 z-40 bg-[#030712] md:hidden"
         initial={false}
         animate={{ opacity: isMobileMenuOpen ? 1 : 0 }}
@@ -137,7 +137,7 @@ const Header: React.FC = () => {
         aria-hidden={!isMobileMenuOpen}
         transition={{ duration: 0.2, ease: EASE_OUT }}
       >
-        <motion.div
+        <m.div
           className="pt-24 px-6"
           initial={false}
           animate={{ opacity: isMobileMenuOpen ? 1 : 0, y: isMobileMenuOpen ? 0 : -12 }}
@@ -179,8 +179,8 @@ const Header: React.FC = () => {
               </a>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </>
   );
 };

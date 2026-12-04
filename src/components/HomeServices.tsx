@@ -11,9 +11,9 @@ const fadeUp = {
   animate: { opacity: 1, y: 0 },
 };
 
-// Homepage teaser for /services — development leads (four cards, full color, first), IT/hardware
+// Homepage teaser for /sluzby — development leads (four cards, full color, first), IT/hardware
 // service trails as a single clearly-labeled "also available" card. Deliberately not a second
-// copy of the full service catalog: that already lives on /services, this just signals it exists.
+// copy of the full service catalog: that already lives on /sluzby, this just signals it exists.
 const HomeServices: React.FC = () => {
   const { t } = useLanguage();
 
@@ -98,7 +98,7 @@ const HomeServices: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 hover:text-violet-200 transition-colors duration-200 group">
+          <Link to="/sluzby" className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 hover:text-violet-200 transition-colors duration-200 group">
             {t('home.services.exploreCta')}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>

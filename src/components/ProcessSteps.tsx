@@ -1,4 +1,5 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MessageCircle, FileSignature, Palette, Code2, Search, Rocket, LifeBuoy } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -116,7 +117,7 @@ const ProcessSteps: React.FC = () => {
   // so it stays correct across reflow/resize.
   const [rail, setRail] = useState({ top: 0, height: 0 });
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const measure = () => {
       const container = containerRef.current;
       const first = firstIconRef.current;
@@ -144,7 +145,7 @@ const ProcessSteps: React.FC = () => {
   // effect above), so this runs *after* that one — as a separate effect keyed on those values,
   // not folded into the same pass, so it always reads the rail's post-layout size, never a stale one.
   const [midPoints, setMidPoints] = useState<{ x: number; y: number }[]>([]);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const path = pathRef.current;
     const svg = svgRef.current;
     if (!path || !svg || rail.height === 0) return;

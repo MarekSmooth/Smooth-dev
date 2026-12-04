@@ -1,4 +1,5 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -26,12 +27,14 @@ const Hero: React.FC = () => {
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [titleFit, setTitleFit] = useState({ fontSize: HERO_TITLE_MAX, nowrap: true });
+  // null until measured in the browser: the prerendered HTML (and the first paint, before JS)
+  // uses a CSS clamp() approximation, so the title is sensibly sized even before hydration.
+  const [titleFit, setTitleFit] = useState<{ fontSize: number; nowrap: boolean } | null>(null);
 
   const line1Text = t('hero.title.line1');
   const line2Text = t('hero.title.line2');
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
     const line1 = line1Ref.current;
     const line2 = line2Ref.current;
@@ -125,12 +128,12 @@ const Hero: React.FC = () => {
               row instead of internally wrapping into a third line. */}
           <motion.h1
             className="font-black mb-4 sm:mb-6 leading-[1.05] tracking-tightest font-display"
-            style={{ fontSize: `${titleFit.fontSize}px` }}
+            style={{ fontSize: titleFit ? `${titleFit.fontSize}px` : `clamp(${HERO_TITLE_MIN}px, 6.4vw, ${HERO_TITLE_MAX}px)` }}
             variants={fadeUp}
             transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <span ref={line1Ref} className={`text-white block ${titleFit.nowrap ? 'whitespace-nowrap' : ''}`}>{line1Text}</span>
-            <span ref={line2Ref} className={`text-gradient block ${titleFit.nowrap ? 'whitespace-nowrap' : ''}`}>{line2Text}</span>
+            <span ref={line1Ref} className={`text-white block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line1Text}</span>
+            <span ref={line2Ref} className={`text-gradient block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line2Text}</span>
           </motion.h1>
 
           {/* Subtitle — whitespace-pre-line so the \n line breaks in the translation string
@@ -150,7 +153,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             <Link
-              to="/services"
+              to="/sluzby"
               className="btn-gradient group justify-center sm:justify-start rounded-md"
               style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
             >
@@ -158,7 +161,7 @@ const Hero: React.FC = () => {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
             <Link
-              to="/contact"
+              to="/kontakt"
               className="btn-outline group justify-center sm:justify-start rounded-md"
               style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
             >

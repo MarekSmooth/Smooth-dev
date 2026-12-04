@@ -30,9 +30,9 @@ const Header: React.FC = () => {
 
   const navigationItems = [
     { path: '/', label: t('nav.home') },
-    { path: '/services', label: t('nav.services') },
-    { path: '/about', label: t('nav.about') },
-    { path: '/made-by-smooth', label: t('nav.made') },
+    { path: '/sluzby', label: t('nav.services') },
+    { path: '/o-nas', label: t('nav.about') },
+    { path: '/realizace', label: t('nav.made') },
   ];
 
   const isActivePath = (path: string) => location.pathname === path;
@@ -98,7 +98,7 @@ const Header: React.FC = () => {
               <LanguageToggle />
 
               <Link
-                to="/contact"
+                to="/kontakt"
                 className="ml-1 px-4 py-1.5 text-sm font-medium text-white transition-all duration-200 rounded-md"
                 style={{
                   background: 'linear-gradient(135deg, rgba(124,58,237,0.8), rgba(109,40,217,0.8))',
@@ -165,7 +165,7 @@ const Header: React.FC = () => {
             ))}
 
             <Link
-              to="/contact"
+              to="/kontakt"
               tabIndex={isMobileMenuOpen ? 0 : -1}
               onClick={() => setIsMobileMenuOpen(false)}
               className="btn-gradient block w-full text-center mt-6 rounded-md"

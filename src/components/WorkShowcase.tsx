@@ -104,7 +104,7 @@ const WorkShowcase: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <Link to="/made-by-smooth" className="btn-outline group rounded-md inline-flex">
+          <Link to="/realizace" className="btn-outline group rounded-md inline-flex">
             <span>{t('work.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>

@@ -14,10 +14,8 @@ import {
 } from 'lucide-react';
 import { EASE_OUT, SPRING_SNAPPY } from '../lib/motion';
 import ShaderBackground from '../components/ShaderBackground';
-
-const PAGE_TITLE = 'Marek Hladký — Full-stack Developer & Quality Specialist';
-const PAGE_DESCRIPTION = 'Full-stack web developer a quality systems specialist z Brna. Zakladatel Smooth Development.';
-const CANONICAL_URL = 'https://smooth-development.com/marek';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
 
 const fadeUp = {
   initial: { opacity: 0, y: 32 },
@@ -179,43 +177,13 @@ const MeshGradientBackdrop: React.FC = () => (
   />
 );
 
-// This page is a standalone personal site, not part of the Smooth Development SPA's shared
-// layout — index.html only ships Smooth's own title/description/canonical, so they're swapped
-// in here for the duration of the visit and restored on unmount (matters because this is a
-// client-routed SPA, not a per-route server render).
+// This page is a standalone personal site, not part of the Smooth Development shared layout.
 const MarekPage: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState('');
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = PAGE_TITLE;
-
-    const descriptionTag = document.querySelector('meta[name="description"]');
-    const previousDescription = descriptionTag?.getAttribute('content') ?? null;
-    descriptionTag?.setAttribute('content', PAGE_DESCRIPTION);
-
-    let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    const canonicalExisted = !!canonicalTag;
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.rel = 'canonical';
-      document.head.appendChild(canonicalTag);
-    }
-    const previousCanonicalHref = canonicalTag.href;
-    canonicalTag.href = CANONICAL_URL;
-
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription !== null) descriptionTag?.setAttribute('content', previousDescription);
-      if (canonicalExisted) {
-        canonicalTag!.href = previousCanonicalHref;
-      } else {
-        canonicalTag?.remove();
-      }
-    };
-  }, []);
+  usePageSEO(PATHS.marek);
 
   // Scroll-spy: highlights the nav link for whichever section is crossing the vertical center
   // of the viewport, same active-indicator language as the main site's Header.

@@ -4,12 +4,11 @@ import ProcessSteps from '../components/ProcessSteps';
 import HomeServices from '../components/HomeServices';
 import WorkShowcase from '../components/WorkShowcase';
 import FinalCTA from '../components/FinalCTA';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useSEO } from '../lib/useSEO';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
 
 const HomePage: React.FC = () => {
-  const { t } = useLanguage();
-  useSEO({ title: t('seo.home.title'), description: t('seo.home.description'), path: '/' });
+  usePageSEO(PATHS.home);
 
   return (
     <>

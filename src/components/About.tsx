@@ -71,7 +71,7 @@ const About: React.FC = () => {
             </motion.div>
 
             <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-              <Link to="/contact" className="btn-gradient group rounded-md inline-flex">
+              <Link to="/kontakt" className="btn-gradient group rounded-md inline-flex">
                 <span>{t('about.cta')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>

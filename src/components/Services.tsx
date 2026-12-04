@@ -73,7 +73,7 @@ const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: stri
       <div className="flex items-center justify-between gap-3 pt-2 mt-auto border-t border-white/[0.06]">
         <span className="text-sm font-semibold text-white flex-1 min-w-0">{t(service.priceKey)}</span>
         <Link
-          to={`/contact?service=${service.id}`}
+          to={`/kontakt?service=${service.id}`}
           className={`${cardCtaClass} flex-shrink-0 hover:bg-white/5 ${service.premium ? 'text-orange-300 hover:text-orange-200' : 'text-violet-300 hover:text-violet-200'}`}
         >
           {t('services.cta.card')}
@@ -208,7 +208,7 @@ const Services: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <Link to="/contact" className="btn-gradient group rounded-md">
+          <Link to="/kontakt" className="btn-gradient group rounded-md">
             <span>{t('services.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>

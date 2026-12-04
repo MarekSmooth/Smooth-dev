@@ -29,7 +29,7 @@ const FinalCTA: React.FC = () => {
         <p className="text-base sm:text-lg text-gray-400 mb-9 max-w-xl mx-auto leading-relaxed">
           {t('finalcta.subtitle')}
         </p>
-        <Link to="/contact" className="btn-gradient group rounded-md inline-flex">
+        <Link to="/kontakt" className="btn-gradient group rounded-md inline-flex">
           <span>{t('finalcta.cta')}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
         </Link>

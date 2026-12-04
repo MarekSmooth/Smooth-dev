@@ -5,7 +5,8 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects, PortfolioCategory } from '../data/projects';
-import { useSEO } from '../lib/useSEO';
+import { usePageSEO } from '../lib/useSEO';
+import { PATHS } from '../routes';
 
 const fadeUp = {
   initial: { opacity: 0, y: 32 },
@@ -25,7 +26,7 @@ const CATEGORY_ORDER: PortfolioCategory[] = ['website', 'webapp', 'eshop'];
 
 const MadeBySmoothPage: React.FC = () => {
   const { t } = useLanguage();
-  useSEO({ title: t('seo.made.title'), description: t('seo.made.description'), path: '/made-by-smooth' });
+  usePageSEO(PATHS.work);
 
   const [activeFilter, setActiveFilter] = useState<PortfolioCategory | 'all'>('all');
 
@@ -222,7 +223,7 @@ const MadeBySmoothPage: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Link to="/contact" className="btn-gradient group rounded-md">
+            <Link to="/kontakt" className="btn-gradient group rounded-md">
               <span>{t('made.cta')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>

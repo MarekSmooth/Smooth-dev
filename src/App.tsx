@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Outlet, Navigate, useLocation, useNavigationType } from 'react-router-dom';
+import { Routes, Route, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+import { PATHS } from './routes';
 
 // Only the homepage ships in the main bundle — it's what mobile visitors land on first.
 // Every other route loads on demand, so first load doesn't pay for pages the visitor may never open.
@@ -45,33 +47,31 @@ function SiteLayout() {
   );
 }
 
+// The router itself is supplied by the entry point: BrowserRouter in the browser (main.tsx),
+// StaticRouter during the build-time prerender (entry-server.tsx).
 function App() {
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
-        <Router>
-          <ScrollToTop />
-          <Routes>
-            <Route
-              path="/marek"
-              element={
-                <Suspense fallback={null}>
-                  <MarekPage />
-                </Suspense>
-              }
-            />
-            <Route element={<SiteLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/made-by-smooth" element={<MadeBySmoothPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              {/* Any unmatched path (old bookmarks/links like /cenik, typos, etc.) — without this,
-                  React Router renders nothing at all for an unknown path, not even the header/footer. */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </Router>
+        <ScrollToTop />
+        <Routes>
+          <Route
+            path={PATHS.marek}
+            element={
+              <Suspense fallback={null}>
+                <MarekPage />
+              </Suspense>
+            }
+          />
+          <Route element={<SiteLayout />}>
+            <Route path={PATHS.home} element={<HomePage />} />
+            <Route path={PATHS.services} element={<ServicesPage />} />
+            <Route path={PATHS.about} element={<AboutPage />} />
+            <Route path={PATHS.work} element={<MadeBySmoothPage />} />
+            <Route path={PATHS.contact} element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
       </MotionConfig>
     </LanguageProvider>
   );

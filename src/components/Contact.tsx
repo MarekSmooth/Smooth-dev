@@ -34,13 +34,19 @@ const Contact: React.FC = () => {
     { value: 'consultation', label: t('contact.form.service.consultation') },
   ];
 
-  // Service cards on the Services page link here as /contact?service=<id> so the dropdown
-  // arrives pre-selected — read once on mount, validated against the known option values.
-  const [formData, setFormData] = useState(() => {
-    const requested = searchParams.get('service') ?? '';
-    const service = serviceOptions.some((opt) => opt.value === requested) ? requested : '';
-    return { name: '', email: '', phone: '', service, message: '' };
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', message: '' });
+
+  // Service cards on the Services page link here as /kontakt?service=<id> so the dropdown
+  // arrives pre-selected — validated against the known option values. Applied after mount, not
+  // in the initial state, so the first render matches the prerendered HTML (which has no query).
+  const requestedService = searchParams.get('service') ?? '';
+  useEffect(() => {
+    if (requestedService && serviceOptions.some((opt) => opt.value === requestedService)) {
+      setFormData((prev) => ({ ...prev, service: requestedService }));
+    }
+    // serviceOptions is rebuilt every render but its values are static.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedService]);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {

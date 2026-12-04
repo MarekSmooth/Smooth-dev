@@ -62,7 +62,7 @@ const About: React.FC = () => {
                 <div key={i} className="flex items-start gap-3 p-3 sm:p-4 rounded-xl glass-hover">
                   <CheckCircle2 className="w-5 h-5 text-violet-400 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-white text-sm mb-0.5">{feat.title}</h4>
+                    <h2 className="font-semibold text-white text-sm mb-0.5">{feat.title}</h2>
                     <p className="text-gray-500 text-xs sm:text-sm">{feat.desc}</p>
                   </div>
                 </div>

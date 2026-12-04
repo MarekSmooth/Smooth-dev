@@ -14,6 +14,7 @@ const texts: Record<string, string> = {
   'hero.subtitle': 'Postavím vám web nebo e-shop, přes který vás zákazníci najdou a rovnou se ozvou. Naprogramuji systém na míru, který nahradí tabulky a papíry, a postarám se i o vaše počítače. Všechno s jedním člověkem, napřímo a osobně.',
   'hero.cta.services': 'Co pro vás udělám',
   'hero.cta.start': 'Audit webu zdarma',
+  'hero.cta.consult': 'Nezávazná konzultace',
   
   // Services Section
   'services.badge': 'Naše služby',
@@ -201,7 +202,7 @@ const texts: Record<string, string> = {
   'home.services.subtitle': 'Weby, e-shopy, aplikace a AI na míru jsou jádro mé práce. Kromě toho opravím a nastavím počítače a notebooky.',
   'home.services.hardware.title': 'IT servis a opravy',
   'home.services.hardware.description': 'Diagnostika, čištění, upgrady a opravy PC i notebooků.',
-  'home.services.hardware.badge': 'Také nabízíme',
+  'home.services.hardware.badge': 'Také nabízím',
   'home.services.exploreCta': 'Prozkoumat všechny služby',
 
   // Homepage: Work Showcase

@@ -15,8 +15,8 @@ const HomePage: React.FC = () => {
   return (
     <>
       <Hero />
-      <ProcessSteps />
       <HomeServices />
+      <ProcessSteps />
       <WorkShowcase />
       <References />
       <AuditTeaser />

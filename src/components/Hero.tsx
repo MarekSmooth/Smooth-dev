@@ -49,19 +49,19 @@ const Hero: React.FC = () => (
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-7 sm:mb-8">
           <Link
-            to={PATHS.services}
+            to={PATHS.contact}
             className="btn-gradient group justify-center sm:justify-start rounded-md"
             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
-            <span>{t('hero.cta.services')}</span>
+            <span>{t('hero.cta.consult')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
           <Link
-            to={PATHS.audit}
+            to={PATHS.services}
             className="btn-outline group justify-center sm:justify-start rounded-md"
             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
-            <span>{t('hero.cta.start')}</span>
+            <span>{t('hero.cta.services')}</span>
           </Link>
         </div>
 

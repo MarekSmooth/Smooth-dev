@@ -20,6 +20,8 @@ export interface ServicePage {
   minPrice?: number;
   /** Pre-selects the service in the contact form (/kontakt?service=…). */
   contactService: string;
+  /** Overrides PRICE_DISCLAIMER (IT servis has no hosting or domain). */
+  priceDisclaimer?: string;
   /** Shows the hardware price list instead of the development process steps. */
   priceList?: boolean;
 }
@@ -40,7 +42,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Tvorba webů na míru pro firmy a živnostníky v Brně a okolí. Rychlý web, který funguje na mobilu a najdou vás přes něj na Googlu. Od 15 000 Kč.',
     h1: 'Tvorba webových stránek v Brně',
     lead:
-      'Postavím vám web, přes který vás zákazníci najdou a rovnou se ozvou. Bude rychlý, bude fungovat na mobilu a texty v něm si upravíte sami.',
+      'Postavím vám web, přes který vás zákazníci najdou a rovnou se ozvou. Bude rychlý, bude fungovat na mobilu a texty v něm si můžete upravovat sami, nebo to nechte na mně.',
     forWhom: [
       'Živnostníci a malé firmy z Brna a okolí, které web zatím nemají.',
       'Firmy, jejichž současný web je pomalý, na mobilu se špatně ovládá nebo z něj nechodí poptávky.',
@@ -51,7 +53,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Web navržený podle vašich služeb a zákazníků, ne podle šablony.',
       'Responzivní design: web funguje na telefonu, tabletu i počítači.',
       'Rychlé načítání a technické SEO, aby vás našel Google.',
-      'Vlastní správu obsahu: texty a fotky si upravíte sami.',
+      'Správu obsahu podle vás: buď dostanete administraci a texty i fotky si upravíte sami, nebo úpravy zajistím rychle za vás.',
+      'Texty připravím, doladíme je spolu.',
       'Kontaktní formulář a jasné výzvy, aby se vám zákazník mohl hned ozvat.',
       'Zaškolení na obsluhu (např. administrace e-shopu) v ceně a 3 měsíce podpory zdarma po spuštění.',
     ],
@@ -164,6 +167,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     priceNote: 'Ceny jsou orientační, přesnou cenu opravy vám řeknu po diagnostice. Za zákazníky jezdím.',
     minPrice: 300,
     contactService: 'diagnostics',
+    priceDisclaimer: 'Cena za moji práci. Nezahrnuje díly ani licence (např. Windows). Nejsem plátce DPH, ceny jsou konečné.',
     priceList: true,
   },
 ];

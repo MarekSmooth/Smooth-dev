@@ -105,7 +105,7 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
             <PriceList />
             <div className="mt-5 pt-4 border-t border-white/[0.07] space-y-1.5 text-sm text-gray-400 leading-relaxed">
               <p>{page.priceNote}</p>
-              <p>{PRICE_DISCLAIMER}</p>
+              <p>{page.priceDisclaimer ?? PRICE_DISCLAIMER}</p>
             </div>
           </div>
         )}
@@ -119,7 +119,7 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
             </div>
             <div className="space-y-1.5">
               <p className="text-gray-300 leading-relaxed">{page.priceNote}</p>
-              <p className="text-sm text-gray-400 leading-relaxed">{PRICE_DISCLAIMER}</p>
+              <p className="text-sm text-gray-400 leading-relaxed">{page.priceDisclaimer ?? PRICE_DISCLAIMER}</p>
             </div>
           </div>
         )}

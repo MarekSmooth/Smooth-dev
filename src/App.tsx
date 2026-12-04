@@ -14,6 +14,8 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const MadeBySmoothPage = lazy(() => import('./pages/MadeBySmoothPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const MarekPage = lazy(() => import('./pages/MarekPage'));
+const AuditPage = lazy(() => import('./pages/AuditPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 
 // A client-side route change keeps the previous page's scroll position, so a link clicked
 // near the bottom of one page would open the next page near its bottom. Start each new page
@@ -67,6 +69,8 @@ function App() {
           <Route path={PATHS.about} element={<AboutPage />} />
           <Route path={PATHS.work} element={<MadeBySmoothPage />} />
           <Route path={PATHS.contact} element={<ContactPage />} />
+          <Route path={PATHS.audit} element={<AuditPage />} />
+          <Route path={PATHS.privacy} element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

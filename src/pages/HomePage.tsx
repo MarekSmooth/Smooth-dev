@@ -4,6 +4,8 @@ import ProcessSteps from '../components/ProcessSteps';
 import HomeServices from '../components/HomeServices';
 import WorkShowcase from '../components/WorkShowcase';
 import FinalCTA from '../components/FinalCTA';
+import AuditTeaser from '../components/AuditTeaser';
+import References from '../components/References';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
 
@@ -16,6 +18,8 @@ const HomePage: React.FC = () => {
       <ProcessSteps />
       <HomeServices />
       <WorkShowcase />
+      <References />
+      <AuditTeaser />
       <FinalCTA />
     </>
   );

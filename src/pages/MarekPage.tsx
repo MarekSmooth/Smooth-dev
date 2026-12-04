@@ -16,6 +16,8 @@ import { EASE_OUT, SPRING_SNAPPY } from '../lib/motion';
 import ShaderBackground from '../components/ShaderBackground';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
+import { BUSINESS } from '../data/business';
+import { Link } from 'react-router-dom';
 
 
 const webSkills = [
@@ -624,12 +626,16 @@ const MarekPage: React.FC = () => {
 
       {/* Footer — intentionally minimal, no Smooth Development logo */}
       <footer className="relative px-5 sm:px-6 py-8 border-t border-white/[0.06]">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} Marek Hladký</p>
           <a href="https://smooth-development.com" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors duration-200">
             smooth-development.com
           </a>
         </div>
+        <p className="max-w-5xl mx-auto mt-3 text-center sm:text-left text-xs text-gray-400">
+          IČO {BUSINESS.ico} · Sídlo: {BUSINESS.seat} · {BUSINESS.registration}{' '}
+          <Link to={PATHS.privacy} className="underline underline-offset-2 hover:text-white">Ochrana osobních údajů</Link>
+        </p>
       </footer>
     </div>
   );

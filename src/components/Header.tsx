@@ -29,6 +29,7 @@ const Header: React.FC = () => {
   const navigationItems = [
     { path: '/', label: t('nav.home') },
     { path: '/sluzby', label: t('nav.services') },
+    { path: '/audit-webu', label: t('nav.audit') },
     { path: '/o-nas', label: t('nav.about') },
     { path: '/realizace', label: t('nav.made') },
   ];

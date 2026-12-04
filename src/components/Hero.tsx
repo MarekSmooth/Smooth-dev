@@ -146,7 +146,7 @@ const Hero: React.FC = () => {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
             <Link
-              to="/kontakt"
+              to="/audit-webu"
               className="btn-outline group justify-center sm:justify-start rounded-md"
               style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
             >

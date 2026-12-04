@@ -141,3 +141,15 @@ export const PackageGlyph: React.FC<IconProps> = ({ className }) => (
     <path d="M12 12.5V20" stroke="currentColor" strokeWidth="1.4" />
   </svg>
 );
+
+// Spark cluster — "AI" without the overused robot head or brain glyph.
+export const AiGlyph: React.FC<IconProps> = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <path
+      d="M10 3.5 11.6 8a2.5 2.5 0 0 0 1.5 1.5l4.4 1.6-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 18.6l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 11.1l4.4-1.6A2.5 2.5 0 0 0 8.4 8L10 3.5Z"
+      fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"
+    />
+    <path d="M18 2.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="currentColor" />
+    <circle cx="18.5" cy="18" r="1.6" fill="currentColor" fillOpacity="0.6" />
+  </svg>
+);

@@ -17,6 +17,7 @@ import ShaderBackground from '../components/ShaderBackground';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
 import { BUSINESS } from '../data/business';
+import { portfolioImage } from '../lib/images';
 import { Link } from 'react-router-dom';
 
 
@@ -53,7 +54,7 @@ const projects: MarekProject[] = [
     tags: ['Agentura', 'Web & Brand'],
     tagColor: 'bg-violet-500/15 text-violet-300 border-violet-500/20',
     url: 'https://smooth-development.com',
-    image: '/portfolio/sd.png',
+    image: '/portfolio/sd',
   },
   {
     title: 'MN Shine Detailing',
@@ -61,7 +62,7 @@ const projects: MarekProject[] = [
     tags: ['Auto Detailing', 'Webdesign'],
     tagColor: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/20',
     url: 'https://mnshine.cz',
-    image: '/portfolio/mnshine.jpg',
+    image: '/portfolio/mnshine',
   },
   {
     title: 'Autoškola JEDU! Brno',
@@ -69,7 +70,7 @@ const projects: MarekProject[] = [
     tags: ['Autoškola', 'Webdesign'],
     tagColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/20',
     url: 'https://autoskolajedu.cz',
-    image: '/portfolio/autoskolajedu.jpg',
+    image: '/portfolio/autoskolajedu',
   },
   {
     title: 'Vraky Brno',
@@ -77,7 +78,7 @@ const projects: MarekProject[] = [
     tags: ['Odtahová služba', 'Webdesign'],
     tagColor: 'bg-rose-500/15 text-rose-300 border-rose-500/20',
     url: 'https://vraky-brno.cz',
-    image: '/portfolio/vrakybrno.jpg',
+    image: '/portfolio/vrakybrno',
   },
   {
     title: 'AQMS',
@@ -85,7 +86,7 @@ const projects: MarekProject[] = [
     tags: ['Quality Systems', 'Ve vývoji'],
     tagColor: 'bg-amber-500/15 text-amber-300 border-amber-500/20',
     url: null,
-    image: '/portfolio/aqms.png',
+    image: '/portfolio/aqms',
   },
 ];
 
@@ -314,7 +315,11 @@ const MarekPage: React.FC = () => {
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a0a]">
                     <img
-                      src="/personalpage/marek.jpeg"
+                      src="/personalpage/marek-480.webp"
+                      srcSet="/personalpage/marek-480.webp 480w, /personalpage/marek-800.webp 800w"
+                      sizes="(min-width: 1024px) 224px, (min-width: 640px) 160px, 112px"
+                      width={224}
+                      height={224}
                       alt="Marek Hladký"
                       className="w-full h-full object-cover"
                     />
@@ -527,9 +532,11 @@ const MarekPage: React.FC = () => {
                   {/* Visual */}
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <img
-                      src={project.image}
+                      {...portfolioImage(project.image)}
+                      sizes="(min-width: 640px) 50vw, 100vw"
                       alt={project.title}
                       loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

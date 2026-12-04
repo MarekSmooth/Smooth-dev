@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { t } from '../i18n/texts';
+import { portfolioImage } from '../lib/images';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects, PortfolioCategory } from '../data/projects';
 import { usePageSEO } from '../lib/useSEO';
@@ -128,9 +129,11 @@ const MadeBySmoothPage: React.FC = () => {
                     </div>
                     <div className="relative flex-1 overflow-hidden">
                       <img
-                        src={project.image}
+                        {...portfolioImage(project.image)}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={project.title}
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -147,9 +150,11 @@ const MadeBySmoothPage: React.FC = () => {
                     </div>
                     <div className="relative flex-1 overflow-hidden">
                       <img
-                        src={project.image}
+                        {...portfolioImage(project.image)}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={project.title}
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-top"
                       />
                     </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { t } from '../i18n/texts';
+import { portfolioImage } from '../lib/images';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects } from '../data/projects';
 
@@ -56,9 +57,11 @@ const WorkShowcase: React.FC = () => {
                 {/* Screenshot */}
                 <div className="relative overflow-hidden">
                   <img
-                    src={project.image}
+                    {...portfolioImage(project.image)}
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     alt={t(project.titleKey)}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

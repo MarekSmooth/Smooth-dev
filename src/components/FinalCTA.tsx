@@ -1,9 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { t } from '../i18n/texts';
-import { EASE_OUT } from '../lib/motion';
 
 const FinalCTA: React.FC = () => {
 
@@ -15,12 +13,8 @@ const FinalCTA: React.FC = () => {
       />
       <div className="orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/15 animate-glow-pulse" />
 
-      <motion.div
+      <div
         className="max-w-3xl mx-auto text-center relative z-10"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.7, ease: EASE_OUT }}
       >
         <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-none tracking-tightest font-display text-white mb-5">
           {t('finalcta.title')}
@@ -32,7 +26,7 @@ const FinalCTA: React.FC = () => {
           <span>{t('finalcta.cta')}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
         </Link>
-      </motion.div>
+      </div>
     </section>
   );
 };

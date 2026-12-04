@@ -14,12 +14,8 @@ const WorkShowcase: React.FC = () => {
       <div className="orb absolute bottom-0 right-0 w-[450px] h-[450px] bg-violet-600/10 animate-glow-pulse" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
+        <div
           className="mb-12 sm:mb-16 max-w-2xl"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-4">
             {t('work.title')}
@@ -27,7 +23,7 @@ const WorkShowcase: React.FC = () => {
           <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
             {t('work.subtitle')}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mb-12">
           {featured.map((project, i) => {
@@ -44,10 +40,6 @@ const WorkShowcase: React.FC = () => {
                   gridTemplateRows: '40px 220px auto',
                 }}
                 onClick={isClickable ? () => window.open(project.url, '_blank', 'noopener,noreferrer') : undefined}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
                 whileHover={isClickable ? { y: -4, transition: SPRING_SNAPPY } : {}}
               >
                 {/* Browser chrome */}
@@ -96,18 +88,14 @@ const WorkShowcase: React.FC = () => {
           })}
         </div>
 
-        <motion.div
+        <div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
         >
           <Link to="/realizace" className="btn-outline group rounded-md inline-flex">
             <span>{t('work.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

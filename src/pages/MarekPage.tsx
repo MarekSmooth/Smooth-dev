@@ -17,10 +17,6 @@ import ShaderBackground from '../components/ShaderBackground';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const webSkills = [
   'Full-stack vývoj (PHP, MySQL, JavaScript, React)',
@@ -259,38 +255,29 @@ const MarekPage: React.FC = () => {
 
         <div className="max-w-5xl mx-auto px-5 sm:px-6 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
-            <motion.div
+            <div
               className="order-2 lg:order-1"
-              initial="initial"
-              animate="animate"
-              transition={{ staggerChildren: 0.12 }}
             >
-              <motion.h1
+              <h1
                 className="text-[clamp(2.5rem,9vw,88px)] font-black mb-4 leading-none tracking-tightest font-display"
-                variants={fadeUp}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
               >
                 <span className="text-white">Marek </span>
                 <span className="text-gradient-violet">Hladký</span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
+              <p
                 className="text-lg sm:text-2xl text-gray-300 mb-5 max-w-2xl leading-relaxed font-medium"
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
               >
                 Full-stack Web Developer & Quality Systems Specialist
-              </motion.p>
+              </p>
 
-              <motion.p
+              <p
                 className="text-base sm:text-lg text-gray-300 mb-10 max-w-xl leading-relaxed"
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
               >
                 Spojuji 12 let zkušeností z automotive průmyslu s moderním webovým vývojem.
-              </motion.p>
+              </p>
 
-              <motion.div className="flex flex-col sm:flex-row gap-3 sm:gap-4" variants={fadeUp} transition={{ duration: 0.6, ease: 'easeOut' }}>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <a
                   href="#projekty"
                   className="btn-gradient group justify-center rounded-md"
@@ -306,8 +293,8 @@ const MarekPage: React.FC = () => {
                 >
                   <span>Napište mi</span>
                 </a>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Portrait — gradient ring + ambient glow, photo itself stays still to keep a
                 professional read (a bobbing headshot undercuts a quality-systems credibility pitch) */}
@@ -351,26 +338,18 @@ const MarekPage: React.FC = () => {
               transition={{ duration: 0.9, ease: EASE_OUT }}
             />
             <div>
-              <motion.h2
+              <h2
                 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-8"
-                initial={{ opacity: 0, x: -32 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6 }}
               >
                 O mně
-              </motion.h2>
-              <motion.p
+              </h2>
+              <p
                 className="text-base sm:text-lg text-gray-300 leading-relaxed"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
               >
                 12 let jsem budoval a řídil kvalitářské systémy v automotive průmyslu. Naučilo mě to jedno —
                 každý detail rozhoduje a systémy musí fungovat spolehlivě. Dnes stejný přístup uplatňuji při
                 vývoji webů, e-shopů a digitálních systémů pro firmy.
-              </motion.p>
+              </p>
             </div>
           </div>
         </div>
@@ -380,23 +359,15 @@ const MarekPage: React.FC = () => {
       <section id="dovednosti" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute bottom-0 left-1/4 w-[350px] h-[350px] bg-violet-500/10 animate-glow-pulse" />
         <div className="max-w-5xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Co umím
-          </motion.h2>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
             <motion.div
               className="group glass rounded-2xl p-6 sm:p-8"
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -415,10 +386,6 @@ const MarekPage: React.FC = () => {
 
             <motion.div
               className="group glass rounded-2xl p-6 sm:p-8"
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
               whileHover={{ y: -4, transition: SPRING_SNAPPY }}
             >
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -446,25 +413,17 @@ const MarekPage: React.FC = () => {
       <section id="zkusenosti" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute top-0 left-1/4 w-[380px] h-[380px] bg-cyan-500/8 animate-pulse-slow" />
         <div className="max-w-3xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Zkušenosti
-          </motion.h2>
+          </h2>
 
           <div className="mb-16 sm:mb-20">
             {timeline.map((item, i) => (
-              <motion.div
+              <div
                 key={item.role + item.period}
                 className={`relative pl-6 sm:pl-8 ${i === timeline.length - 1 ? 'border-transparent' : 'border-l border-white/10'} pb-10 sm:pb-12 last:pb-0`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: Math.min(i * 0.08, 0.4) }}
               >
                 <span className="absolute left-0 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-violet-400 to-cyan-400 ring-4 ring-[#0a0a0a]" />
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
@@ -473,16 +432,12 @@ const MarekPage: React.FC = () => {
                 </div>
                 <p className="text-sm text-violet-300 mb-2">{item.company}</p>
                 <p className="text-sm text-gray-300 leading-relaxed max-w-xl">{item.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
+            <div
             >
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Vzdělání</h3>
               <div className="space-y-3">
@@ -494,13 +449,9 @@ const MarekPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
+            <div
             >
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Certifikace</h3>
               <div className="space-y-3">
@@ -514,7 +465,7 @@ const MarekPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -527,18 +478,14 @@ const MarekPage: React.FC = () => {
       <section id="projekty" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute top-0 right-1/4 w-[400px] h-[400px] bg-violet-600/10 animate-pulse-slow" />
         <div className="max-w-5xl mx-auto relative z-10">
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             Vybrané projekty
-          </motion.h2>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            {projects.map((project, i) => {
+            {projects.map((project) => {
               const domain = project.url
                 ? project.url.replace(/^https?:\/\//, '').replace(/^www\./, '')
                 : null;
@@ -548,10 +495,6 @@ const MarekPage: React.FC = () => {
                   key={project.title}
                   className="group relative rounded-2xl overflow-hidden"
                   style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.08)' }}
-                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
                   whileHover={{ y: -6, transition: SPRING_SNAPPY }}
                 >
                   {project.url && (
@@ -623,12 +566,8 @@ const MarekPage: React.FC = () => {
         />
         <div className="orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-violet-600/15 animate-glow-pulse" />
 
-        <motion.div
+        <div
           className="max-w-2xl mx-auto text-center relative z-10"
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: EASE_OUT }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-5">
             Pojďme spolupracovat
@@ -637,7 +576,7 @@ const MarekPage: React.FC = () => {
             Hledáte partnera pro webový projekt nebo digitální řešení? Nebo hledáte zkušeného quality
             specialistu pro spolupráci? Ozvěte se — rád si o projektu popovídám.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
@@ -648,13 +587,9 @@ const MarekPage: React.FC = () => {
       <section id="kontakt" className="py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
         <div className="orb absolute bottom-0 right-1/3 w-[350px] h-[350px] bg-cyan-500/8 animate-pulse-slow" />
         <div className="max-w-2xl mx-auto relative z-10">
-          <motion.div
+          <div
             className="rounded-2xl p-6 sm:p-10 text-center"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-            initial={{ opacity: 0, scale: 0.97, y: 28 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-2xl sm:text-3xl font-black leading-none tracking-tightest font-display text-white mb-6">
               Kontakt
@@ -683,7 +618,7 @@ const MarekPage: React.FC = () => {
               <span>Napsat zprávu</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 

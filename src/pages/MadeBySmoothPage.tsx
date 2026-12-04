@@ -8,10 +8,6 @@ import { portfolioProjects, PortfolioCategory } from '../data/projects';
 import { usePageSEO } from '../lib/useSEO';
 import { PATHS } from '../routes';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const FILTERS: Array<{ key: PortfolioCategory | 'all'; labelKey: string }> = [
   { key: 'all', labelKey: 'made.filter.all' },
@@ -55,34 +51,25 @@ const MadeBySmoothPage: React.FC = () => {
         <div className="max-w-6xl mx-auto">
 
           {/* Header */}
-          <motion.div
+          <div
             className="mb-10 sm:mb-16"
-            initial="initial"
-            animate="animate"
-            transition={{ staggerChildren: 0.12 }}
           >
-            <motion.h1
+            <h1
               className="text-[clamp(2.2rem,8vw,72px)] font-black leading-none tracking-tightest font-display mb-4"
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
             >
               <span className="text-gradient">{t('made.title')}</span>
-            </motion.h1>
-            <motion.p
+            </h1>
+            <p
               className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed"
-              variants={fadeUp}
-              transition={{ duration: 0.6 }}
             >
               {t('made.subtitle')}
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
 
           {/* Filters */}
           <motion.div
             className="flex flex-wrap gap-2 mb-10 sm:mb-12"
-            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
           >
             {FILTERS.map((filter) => (
               <button
@@ -108,24 +95,16 @@ const MadeBySmoothPage: React.FC = () => {
               return (
               <React.Fragment key={project.title}>
                 {showCategoryHeading && (
-                  <motion.div
+                  <div
                     className={`flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-violet-300/80 ${index === 0 ? '' : 'pt-4 sm:pt-6'}`}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.5 }}
                   >
                     {t(`made.filter.${project.category}`)}
                     <span className="flex-1 h-px bg-white/10" />
-                  </motion.div>
+                  </div>
                 )}
               <motion.div
                 className="group relative rounded-2xl overflow-hidden"
                 style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.6, delay: index * 0.06 }}
                 whileHover={{ y: -3, transition: SPRING_SNAPPY }}
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
@@ -215,18 +194,14 @@ const MadeBySmoothPage: React.FC = () => {
           </div>
 
           {/* CTA */}
-          <motion.div
+          <div
             className="flex justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
           >
             <Link to="/kontakt" className="btn-gradient group rounded-md">
               <span>{t('made.cta')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

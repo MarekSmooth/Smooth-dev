@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { t } from '../i18n/texts';
 import ShaderBackground from './ShaderBackground';
 
@@ -11,10 +10,6 @@ const HERO_TITLE_MIN = 26; // px — below this we let the line wrap instead of 
 
 const Hero: React.FC = () => {
 
-  const fadeUp = {
-    initial: { opacity: 0, y: 40 },
-    animate: { opacity: 1, y: 0 },
-  };
 
   // Each line must stay on its own row at any viewport width. A vw-based clamp() can't guarantee
   // that — it doesn't know how long the text is. Instead, measure both lines' natural width at a
@@ -113,43 +108,34 @@ const Hero: React.FC = () => {
       />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 w-full relative z-10">
-        <motion.div
+        <div
           ref={containerRef}
           className="max-w-5xl"
-          initial="initial"
-          animate="animate"
-          transition={{ staggerChildren: 0.12 }}
         >
           {/* Main Heading — a longer, keyword-carrying phrase than the old "Smooth Development"
               brand lockup, so the max size comes down from 96px to keep it from overwhelming the
               hero at wide viewports (the brand name itself still lives in the header logo). Font
               size is fitted at runtime (see the effect above) so each line always stays on its own
               row instead of internally wrapping into a third line. */}
-          <motion.h1
+          <h1
             className="font-black mb-4 sm:mb-6 leading-[1.05] tracking-tightest font-display"
             style={{ fontSize: titleFit ? `${titleFit.fontSize}px` : `clamp(${HERO_TITLE_MIN}px, 6.4vw, ${HERO_TITLE_MAX}px)` }}
-            variants={fadeUp}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
             <span ref={line1Ref} className={`text-white block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line1Text}</span>
             <span ref={line2Ref} className={`text-gradient block ${titleFit?.nowrap ? 'whitespace-nowrap' : ''}`}>{line2Text}</span>
-          </motion.h1>
+          </h1>
 
           {/* Subtitle — whitespace-pre-line so the \n line breaks in the translation string
               actually render instead of collapsing into a single wrapped paragraph. */}
-          <motion.p
+          <p
             className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 sm:mb-12 max-w-2xl leading-relaxed whitespace-pre-line"
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             {t('hero.subtitle')}
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
+          <div
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12 sm:mb-20"
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             <Link
               to="/sluzby"
@@ -166,13 +152,11 @@ const Hero: React.FC = () => {
             >
               <span>{t('hero.cta.start')}</span>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Stats */}
-          <motion.div
+          <div
             className="grid grid-cols-3 gap-4 sm:gap-12 pt-6 sm:pt-8 border-t border-white/[0.07]"
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             {[
               { value: '50+', label: t('hero.stats.projects') },
@@ -184,8 +168,8 @@ const Hero: React.FC = () => {
                 <div className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-widest mt-1 leading-tight">{stat.label}</div>
               </div>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

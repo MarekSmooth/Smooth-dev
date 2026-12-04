@@ -1,13 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Send, Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
 import { t } from '../i18n/texts';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-};
 
 const Contact: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -97,32 +92,24 @@ const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start mt-4 sm:mt-8">
 
           {/* Left: Info */}
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ staggerChildren: 0.12 }}
+          <div
           >
-            <motion.h1
+            <h1
               className="text-[clamp(2.2rem,8vw,64px)] font-black mb-5 leading-none tracking-tightest font-display"
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
             >
               <span className="text-white">{t('contact.title.ready')}</span>
               <br />
               <span className="text-gradient">{t('contact.title.project')}</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
+            <p
               className="text-base sm:text-lg text-gray-400 mb-8 leading-relaxed"
-              variants={fadeUp}
-              transition={{ duration: 0.6 }}
             >
               {t('contact.subtitle')}
-            </motion.p>
+            </p>
 
             {/* Contact tiles */}
-            <motion.div className="space-y-3" variants={fadeUp} transition={{ duration: 0.6 }}>
+            <div className="space-y-3">
               <a href="tel:+420776677137" className="flex items-center gap-4 p-4 rounded-xl glass-hover group">
                 <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-200">
                   <Phone className="w-5 h-5" />
@@ -152,17 +139,13 @@ const Contact: React.FC = () => {
                   <div className="text-white font-medium text-sm">{t('contact.location.value')}</div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right: Form */}
-          <motion.div
+          <div
             className="rounded-2xl p-5 sm:p-8"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
             {status === 'success' ? (
               <div className="flex flex-col items-center justify-center py-16 gap-4" role="status" aria-live="polite">
@@ -260,7 +243,7 @@ const Contact: React.FC = () => {
                 </button>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

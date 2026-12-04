@@ -3,13 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Layers, Wrench } from 'lucide-react';
 import { t } from '../i18n/texts';
-import { EASE_OUT, SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
+import { SPRING_SNAPPY, TAP_SCALE } from '../lib/motion';
 import { softwareServices, hardwareServices, type ServiceItem } from '../data/services';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 type Filter = 'all' | 'software' | 'hardware';
 
@@ -20,12 +16,9 @@ const cardCtaClass = '-mx-2 -my-2 px-2 py-2 inline-flex items-center gap-1 text-
 // Every card — software or hardware — shares one anatomy (icon, title, description, optional
 // feature pills, price, CTA) so the two categories read as one coherent system, distinguished
 // only by their color temperature and the two premium items' badge/border.
-const ServiceCard: React.FC<{ service: ServiceItem; delay: number; t: (key: string) => string }> = ({ service, delay, t }) => (
+const ServiceCard: React.FC<{ service: ServiceItem; t: (key: string) => string }> = ({ service, t }) => (
   <motion.div
     className="relative overflow-hidden rounded-2xl shimmer-card group"
-    initial={{ opacity: 0, y: 24 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay, ease: EASE_OUT }}
     style={{
       background: 'rgba(255,255,255,0.03)',
       border: service.premium ? '1px solid rgba(251,146,60,0.35)' : '1px solid rgba(255,255,255,0.07)',
@@ -104,34 +97,25 @@ const Services: React.FC = () => {
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
         {/* Header */}
-        <motion.div
+        <div
           className="mt-8 sm:mt-16 mb-10"
-          initial="initial"
-          animate="animate"
-          transition={{ staggerChildren: 0.12 }}
         >
-          <motion.h1
+          <h1
             className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tightest font-display text-white mb-4"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
           >
             {t('services.title')}
-          </motion.h1>
-          <motion.p
+          </h1>
+          <p
             className="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
           >
             {t('services.subtitle')}
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Category filter — same pill treatment as Made by Smooth's project filter */}
         <motion.div
           className="flex flex-wrap gap-2 mb-14"
-          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
         >
           {filterOptions.map((opt) => (
             <button
@@ -164,8 +148,8 @@ const Services: React.FC = () => {
             <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.software.subtitle')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {softwareServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} delay={index * 0.06} t={t} />
+              {softwareServices.map((service) => (
+                <ServiceCard key={service.id} service={service} t={t} />
               ))}
             </div>
           </section>
@@ -193,8 +177,8 @@ const Services: React.FC = () => {
             <p className="text-sm text-gray-500 mb-6 sm:pl-12">{t('services.section.hardware.subtitle')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {hardwareServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} delay={(index % 6) * 0.05} t={t} />
+              {hardwareServices.map((service) => (
+                <ServiceCard key={service.id} service={service} t={t} />
               ))}
             </div>
           </section>
@@ -203,9 +187,7 @@ const Services: React.FC = () => {
         {/* CTA */}
         <motion.div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
         >
           <Link to="/kontakt" className="btn-gradient group rounded-md">
             <span>{t('services.cta')}</span>

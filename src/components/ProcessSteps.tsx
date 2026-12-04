@@ -4,10 +4,6 @@ import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 
 import { MessageCircle, FileSignature, Palette, Code2, Search, Rocket, LifeBuoy } from 'lucide-react';
 import { t } from '../i18n/texts';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-};
 
 // Curve lives in its own local coordinate space, independent of the column's real pixel width —
 // preserveAspectRatio="none" stretches it to fill whatever height the rail ends up taking.
@@ -211,31 +207,23 @@ const ProcessSteps: React.FC = () => {
       <div className="orb absolute top-0 left-1/3 w-[400px] h-[400px] bg-cyan-500/8 animate-pulse-slow" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
+        <div
           className="mb-14 sm:mb-20"
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ staggerChildren: 0.12 }}
         >
           {/* No width cap here — the heading is short enough to stay on one line at this
               container's full width. The cap moves to the paragraph below instead, since that's
               the one that actually needs a readable measure, not the display heading. */}
-          <motion.h2
+          <h2
             className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tightest font-display text-white mb-4"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
           >
             {t('process.title')}
-          </motion.h2>
-          <motion.p
+          </h2>
+          <p
             className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
           >
             {t('process.subtitle')}
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Wide enough that the icons/text riding out along the curve (left values up to ~800px
             at lg) still get proper shrink-to-fit sizing — an absolutely positioned element's
@@ -300,17 +288,13 @@ const ProcessSteps: React.FC = () => {
               <div className={`absolute inset-0 ${steps[0].bg}`} />
               <span className={`relative ${steps[0].color} flex items-center justify-center`}>{steps[0].icon}</span>
             </motion.div>
-            <motion.div
+            <div
               className="mt-[-14px] sm:mt-[-34px]"
               style={{ gridColumn: 2, gridRow: 1, marginLeft: 0 }}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.5 }}
             >
               <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 font-display">{steps[0].title}</h3>
               <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-[220px] sm:max-w-sm">{steps[0].description}</p>
-            </motion.div>
+            </div>
           </div>
 
           {/* Steps 2–6 ride the curve itself — each one's icon sits exactly on the line at an
@@ -346,15 +330,11 @@ const ProcessSteps: React.FC = () => {
                   className="absolute z-10 max-w-[220px] sm:max-w-xs text-left"
                   style={{ left: point.x, top: point.y, transform: 'translate(44px, -50%)' }}
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.5 }}
+                  <div
                   >
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 font-display">{step.title}</h3>
                     <p className="text-gray-400 text-sm sm:text-base leading-relaxed line-clamp-2">{step.description}</p>
-                  </motion.div>
+                  </div>
                 </div>
               </React.Fragment>
             );
@@ -371,12 +351,8 @@ const ProcessSteps: React.FC = () => {
           {/* Wrapper width is the icon's half-width *added onto* the curve's actual endpoint x
               (798 of 880 viewBox units, scaled per breakpoint the same way the rail is) — not a
               round number — so the icon's center lands exactly on the line instead of its edge. */}
-          <motion.div
+          <div
             className="relative z-10 mt-[560px] sm:mt-[760px] lg:mt-[860px] w-[142px] sm:w-[572px] lg:w-[826px] h-12 sm:h-14"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5 }}
           >
             <div
               ref={lastIconRef}
@@ -386,20 +362,16 @@ const ProcessSteps: React.FC = () => {
               <div className={`absolute inset-0 ${steps[steps.length - 1].bg}`} />
               <span className={`relative ${steps[steps.length - 1].color} flex items-center justify-center`}>{steps[steps.length - 1].icon}</span>
             </div>
-          </motion.div>
+          </div>
           <div
             className="absolute z-10 text-left max-w-[150px] sm:max-w-[220px] lg:max-w-[240px] left-[156px] sm:left-[590px] lg:left-[846px]"
             style={{ top: rail.top + rail.height, transform: 'translateY(-50%)' }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.5 }}
+            <div
             >
               <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 font-display whitespace-nowrap">{steps[steps.length - 1].title}</h3>
               <p className="text-gray-400 text-sm sm:text-base leading-relaxed">{steps[steps.length - 1].description}</p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

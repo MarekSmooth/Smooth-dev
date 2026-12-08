@@ -9,6 +9,8 @@ const AREA_SERVED = [
   { '@type': 'City', name: 'Brno' },
   { '@type': 'AdministrativeArea', name: 'Jihomoravský kraj' },
 ];
+// Development work is done remotely for clients anywhere in the country; on-site IT service stays local.
+const AREA_SERVED_REMOTE = [...AREA_SERVED, { '@type': 'Country', name: 'Česká republika' }];
 
 export function structuredDataFor(path: string): object[] {
   const page = findServicePage(path);
@@ -24,7 +26,7 @@ export function structuredDataFor(path: string): object[] {
     description: page.seoDescription,
     url,
     provider: { '@id': BUSINESS_ID },
-    areaServed: AREA_SERVED,
+    areaServed: page.priceList ? AREA_SERVED : AREA_SERVED_REMOTE,
   };
   if (page.minPrice) {
     service.offers = {

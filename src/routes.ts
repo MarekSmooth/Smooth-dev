@@ -8,7 +8,7 @@ export const SITE_URL = 'https://smooth-development.com';
 export const PATHS = {
   home: '/',
   services: '/sluzby',
-  about: '/o-nas',
+  about: '/o-mne',
   work: '/realizace',
   contact: '/kontakt',
   audit: '/audit-webu',
@@ -55,10 +55,12 @@ export const NOT_FOUND_ROUTE = {
   seoDescriptionKey: 'seo.notfound.description',
 };
 
-/** Old English URLs → new Czech ones. Emitted as 301s in netlify.toml (kept in sync by hand). */
+/** Old URLs → current ones. Emitted as 301s in netlify.toml (kept in sync by hand); each points
+ *  straight at the final URL, never at another redirect. */
 export const LEGACY_REDIRECTS: Record<string, string> = {
   '/services': PATHS.services,
   '/about': PATHS.about,
+  '/o-nas': PATHS.about,
   '/made-by-smooth': PATHS.work,
   '/contact': PATHS.contact,
 };

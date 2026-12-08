@@ -101,7 +101,7 @@ const About: React.FC = () => {
               <div className="orb absolute -right-8 -top-8 w-32 h-32 bg-violet-500/20" />
               <div className="relative z-10">
                 <div className="text-3xl sm:text-4xl font-black font-display text-gradient mb-1">50+</div>
-                <div className="text-xs sm:text-sm text-gray-400">{t('hero.stats.projects')}</div>
+                <div className="text-xs sm:text-sm text-gray-400">{t('about.stats.projects')}</div>
               </div>
             </div>
           </div>

@@ -24,6 +24,8 @@ export interface ServicePage {
   priceDisclaimer?: string;
   /** Shows the hardware price list instead of the development process steps. */
   priceList?: boolean;
+  // Label of the free-audit button; pages without it (systems, AI, IT servis) show no audit button.
+  auditLabel?: string;
 }
 
 const base = '/sluzby';
@@ -37,16 +39,17 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: 'tvorba-webu',
     path: `${base}/tvorba-webu`,
     name: 'Tvorba webu',
+    auditLabel: 'Audit webu zdarma',
     seoTitle: 'Tvorba webových stránek Brno | Smooth Development',
     seoDescription:
-      'Tvorba webů na míru pro firmy a živnostníky v Brně a okolí. Rychlý web, který funguje na mobilu a najdou vás přes něj na Googlu. Od 15 000 Kč.',
+      'Tvorba webů na míru pro firmy a živnostníky z Brna a okolí i celé ČR. Rychlý web, který funguje na mobilu a najdou vás přes něj na Googlu. Od 15 000 Kč.',
     h1: 'Tvorba webových stránek v Brně',
     lead:
-      'Postavím vám web, přes který vás zákazníci najdou a rovnou se ozvou. Bude rychlý, bude fungovat na mobilu a texty v něm si můžete upravovat sami, nebo to nechte na mně.',
+      'Postavím vám web, přes který vás zákazníci najdou a rovnou se ozvou. Bude rychlý a bude fungovat na mobilu. Texty vám napíšu tak, aby vás lidé našli na Googlu i Seznamu, nebo vyjdu z vašich podkladů a doladíme je spolu.',
     forWhom: [
-      'Živnostníci a malé firmy z Brna a okolí, které web zatím nemají.',
+      'Živnostníci a malé firmy z Brna a okolí i z celé republiky, které web zatím nemají.',
       'Firmy, jejichž současný web je pomalý, na mobilu se špatně ovládá nebo z něj nechodí poptávky.',
-      'Každý, kdo chce web, u kterého nemusí kvůli každé změně textu volat programátora.',
+      'Ti, kdo chtějí mít web pod kontrolou: drobné změny si udělají sami, větší zajistím já.',
     ],
     getTitle: 'Co dostanete',
     get: [
@@ -54,7 +57,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'Responzivní design: web funguje na telefonu, tabletu i počítači.',
       'Rychlé načítání a technické SEO, aby vás našel Google.',
       'Správu obsahu podle vás: buď dostanete administraci a texty i fotky si upravíte sami, nebo úpravy zajistím rychle za vás.',
-      'Texty připravím, doladíme je spolu.',
+      'Texty na míru: napíšu je s ohledem na vyhledávače, nebo vyjdu z vašich podkladů. Výsledek doladíme spolu.',
       'Kontaktní formulář a jasné výzvy, aby se vám zákazník mohl hned ozvat.',
       'Zaškolení na obsluhu (např. administrace e-shopu) v ceně a 3 měsíce podpory zdarma po spuštění.',
     ],
@@ -67,20 +70,20 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: 'e-shopy',
     path: `${base}/e-shopy`,
     name: 'E-shopy',
-    seoTitle: 'Tvorba e-shopů Brno: Shoptet, PrestaShop | Smooth Development',
+    seoTitle: 'Tvorba e-shopů Brno i celá ČR | Smooth Development',
     seoDescription:
-      'E-shop na Shoptetu, PrestaShopu nebo na míru pro firmy z Brna a okolí. Založení, nastavení, napojení plateb a SEO. Od 30 000 Kč.',
+      'E-shop na Shoptetu, WooCommerce, Shopify nebo na míru pro firmy z Brna a okolí i celé ČR. Tvorba, nastavení, napojení plateb a SEO. Od 30 000 Kč.',
     h1: 'Tvorba e-shopů v Brně',
     lead:
-      'Založím a nastavím e-shop na Shoptetu nebo PrestaShopu, případně naprogramuji vlastní. Napojím platby a nastavím SEO, abyste mohli začít prodávat.',
+      'Vytvořím a nastavím e-shop na platformě podle vašeho výběru (Shoptet, WooCommerce, Shopify, PrestaShop nebo jiná), případně naprogramuji vlastní. Napojím platby a nastavím SEO, abyste mohli začít prodávat.',
     forWhom: [
-      'Firmy a živnostníci, kteří chtějí začít prodávat online.',
-      'Obchody, které e-shop mají, ale neprodává nebo se špatně spravuje.',
+      'Firmy a živnostníci z Brna a okolí i z celé republiky, kteří chtějí začít prodávat online.',
+      'Obchody, jejichž e-shop neprodává nebo se špatně spravuje.',
       'Ti, kdo potřebují funkce, které hotové platformy nenabízejí.',
     ],
     getTitle: 'Co dostanete',
     get: [
-      'Doporučení platformy podle vašich potřeb: Shoptet, PrestaShop nebo řešení na míru.',
+      'Doporučení platformy podle vašich potřeb: Shoptet, WooCommerce, Shopify, PrestaShop nebo řešení na míru.',
       'Založení a nastavení e-shopu.',
       'Napojení platebních metod.',
       'SEO nastavení, aby vás zákazníci našli na Googlu.',
@@ -91,6 +94,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     priceNote: 'Konečná cena záleží na platformě a rozsahu. Řeknu vám ji po konzultaci, která je zdarma a nezávazná.',
     minPrice: 30000,
     contactService: 'ecommerce',
+    auditLabel: 'Audit e-shopu zdarma',
   },
   {
     slug: 'systemy-na-miru',
@@ -98,12 +102,12 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: 'Systémy na míru',
     seoTitle: 'Systémy a webové aplikace na míru Brno | Smooth Development',
     seoDescription:
-      'Interní systémy a webové aplikace na míru pro firmy z Brna a okolí: evidence, objednávky, správa dat. Nahradí tabulky a papíry.',
+      'Interní systémy a webové aplikace na míru pro firmy z Brna a okolí i celé ČR: evidence, objednávky, správa dat. Nahradí tabulky a papíry.',
     h1: 'Systémy a aplikace na míru v Brně',
     lead:
       'Naprogramuji systém na míru, který nahradí tabulky a papíry. Evidence, objednávky nebo správa dat přesně podle toho, jak vaše firma funguje.',
     forWhom: [
-      'Firmy, které vedou zakázky, sklad nebo objednávky v Excelu či na papíře.',
+      'Firmy z Brna a okolí i z celé republiky, které vedou zakázky, sklad nebo objednávky v Excelu či na papíře.',
       'Týmy, kde si data posílají e-mailem a nikdo neví, která verze je aktuální.',
       'Ti, komu hotový software nesedí na jejich postupy.',
     ],
@@ -125,12 +129,12 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: 'AI integrace',
     seoTitle: 'AI integrace pro firmy Brno | Smooth Development',
     seoDescription:
-      'Zapojím umělou inteligenci tam, kde firmám z Brna a okolí ušetří čas: chatbot na webu, návrhy odpovědí na e-maily nebo zpracování dokumentů.',
+      'Zapojím umělou inteligenci tam, kde firmám z Brna a okolí i celé ČR ušetří čas: chatbot na webu, návrhy odpovědí na e-maily nebo zpracování dokumentů.',
     h1: 'AI integrace pro firmy v Brně',
     lead:
       'Zapojím umělou inteligenci tam, kde vám ušetří čas. Nejdřív spolu zjistíme, kde ve vaší firmě dává smysl a kde ne.',
     forWhom: [
-      'Firmy, které denně odpovídají na podobné dotazy zákazníků.',
+      'Firmy z Brna a okolí i z celé republiky, které denně odpovídají na podobné dotazy zákazníků.',
       'Ti, kdo tráví hodiny přepisováním nebo tříděním dokumentů.',
       'Majitelé, kteří chtějí AI vyzkoušet, ale nevědí, kde začít.',
     ],

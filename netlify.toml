@@ -6,7 +6,8 @@
 # deliberately NO "/* -> /index.html 200" SPA fallback: unknown URLs get dist/404.html
 # with a real HTTP 404, and Netlify serves existing files before evaluating any rule below.
 
-# Old English URLs -> Czech URLs (keep in sync with LEGACY_REDIRECTS in src/routes.ts).
+# Old URLs -> current URLs (keep in sync with LEGACY_REDIRECTS in src/routes.ts).
+# Every rule points straight at the final URL, so there are no redirect chains.
 [[redirects]]
   from = "/services"
   to = "/sluzby"
@@ -15,7 +16,13 @@
 
 [[redirects]]
   from = "/about"
-  to = "/o-nas"
+  to = "/o-mne"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/o-nas"
+  to = "/o-mne"
   status = 301
   force = true
 

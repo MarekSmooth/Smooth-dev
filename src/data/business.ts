@@ -11,5 +11,5 @@ export const BUSINESS = {
   phone: '+420 776 677 137',
   phoneHref: 'tel:+420776677137',
   email: 'info@smooth-development.com',
-  area: 'Brno a Jihomoravský kraj',
+  area: 'Brno a okolí, online po celé ČR',
 } as const;

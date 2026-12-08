@@ -8,13 +8,16 @@ export interface PortfolioProject {
   image: string;
   url: string;
   tagColor: string;
+  /** Kind label on the homepage showcase card (Web, E-shop, Systém na míru, AI). */
+  kind?: string;
 }
 
-// Order matters: WorkShowcase (homepage teaser) shows the first 3 — keep the most visually
-// striking ones up front. MadeBySmoothPage shows the full list, grouped/filtered by category.
+// Order matters: WorkShowcase (homepage teaser) shows the first 4, one of each kind —
+// web, e-shop, system, AI. MadeBySmoothPage shows the full list, grouped/filtered by category.
 export const portfolioProjects: PortfolioProject[] = [
   {
     titleKey: 'made.project1.title',
+    kind: 'Web',
     descriptionKey: 'made.project1.description',
     category: 'website',
     tags: ['Autoškola', 'Vite', 'SEO', 'Copywriting', 'Webdesign'],
@@ -23,7 +26,18 @@ export const portfolioProjects: PortfolioProject[] = [
     tagColor: 'bg-violet-500/15 text-violet-300 border-violet-500/20',
   },
   {
+    titleKey: 'made.armyshop.title',
+    kind: 'E-shop',
+    descriptionKey: 'made.armyshop.description',
+    category: 'eshop',
+    tags: ['Shoptet', 'E-shop', 'Grafika', 'SEO'],
+    image: '/portfolio/armyshoporechov',
+    url: 'https://www.armyshoporechov.cz',
+    tagColor: 'bg-orange-500/15 text-orange-300 border-orange-500/20',
+  },
+  {
     titleKey: 'made.aqms.title',
+    kind: 'Systém na míru',
     descriptionKey: 'made.aqms.description',
     category: 'webapp',
     tags: ['Full-stack', 'PHP MVC', 'QMS'],
@@ -33,21 +47,13 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     titleKey: 'made.smoothpost.title',
+    kind: 'AI',
     descriptionKey: 'made.smoothpost.description',
     category: 'webapp',
     tags: ['Node.js', 'AI', 'Automation'],
     image: '/portfolio/smoothpost',
     url: '#',
     tagColor: 'bg-purple-500/15 text-purple-300 border-purple-500/20',
-  },
-  {
-    titleKey: 'made.armyshop.title',
-    descriptionKey: 'made.armyshop.description',
-    category: 'eshop',
-    tags: ['Shoptet', 'E-shop', 'Grafika', 'SEO'],
-    image: '/portfolio/armyshoporechov',
-    url: 'https://www.armyshoporechov.cz',
-    tagColor: 'bg-orange-500/15 text-orange-300 border-orange-500/20',
   },
   {
     titleKey: 'made.project3.title',

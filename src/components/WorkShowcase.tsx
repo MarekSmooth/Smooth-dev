@@ -8,7 +8,8 @@ import { SPRING_SNAPPY } from '../lib/motion';
 import { portfolioProjects } from '../data/projects';
 
 const WorkShowcase: React.FC = () => {
-  const featured = portfolioProjects.slice(0, 3);
+  // One of each kind: web, e-shop, system, AI.
+  const featured = portfolioProjects.slice(0, 4);
 
   return (
     <section className="bg-[#030712] py-20 sm:py-28 px-5 sm:px-6 relative overflow-hidden">
@@ -26,7 +27,7 @@ const WorkShowcase: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
           {featured.map((project, i) => {
             const isClickable = project.url !== '#';
             const domain = isClickable ? project.url.replace(/^https?:\/\//, '').replace(/^www\./, '') : '';
@@ -38,7 +39,7 @@ const WorkShowcase: React.FC = () => {
                   background: '#0a0a12',
                   border: '1px solid rgba(255,255,255,0.08)',
                   display: 'grid',
-                  gridTemplateRows: '40px 220px auto',
+                  gridTemplateRows: '40px 200px auto',
                 }}
                 onClick={isClickable ? () => window.open(project.url, '_blank', 'noopener,noreferrer') : undefined}
                 whileHover={isClickable ? { y: -4, transition: SPRING_SNAPPY } : {}}
@@ -58,7 +59,7 @@ const WorkShowcase: React.FC = () => {
                 <div className="relative overflow-hidden">
                   <img
                     {...portfolioImage(project.image)}
-                    sizes="(min-width: 640px) 33vw, 100vw"
+                    sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw"
                     alt={t(project.titleKey)}
                     loading="lazy"
                     decoding="async"
@@ -68,8 +69,11 @@ const WorkShowcase: React.FC = () => {
 
                 {/* Content */}
                 <div className="p-5">
+                  {project.kind && (
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-violet-300 mb-2">{project.kind}</p>
+                  )}
                   <div className="flex flex-wrap gap-1.5 mb-3">
-                    {project.tags.map((tag, ti) => (
+                    {project.tags.slice(0, 3).map((tag, ti) => (
                       <span key={ti} className={`px-2.5 py-1 rounded-full text-[11px] font-medium border ${project.tagColor}`}>
                         {tag}
                       </span>

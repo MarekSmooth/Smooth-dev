@@ -67,9 +67,9 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
             <span>{t('services.cta')}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-          {!page.priceList && (
+          {page.auditLabel && (
             <Link to={PATHS.audit} className="btn-outline justify-center rounded-md" style={{ display: 'flex', alignItems: 'center' }}>
-              <span>{t('hero.cta.start')}</span>
+              <span>{page.auditLabel}</span>
             </Link>
           )}
         </div>
@@ -130,7 +130,7 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
             <ol className="grid gap-3 sm:grid-cols-2">
               {PROCESS_STEPS.map((n) => (
                 <li key={n} className="flex gap-4 rounded-xl p-4 bg-white/[0.02] border border-white/[0.06]">
-                  <span className="text-violet-300 font-bold font-display tabular-nums">{String(n).padStart(2, '0')}</span>
+                  <span className="text-violet-300 font-bold font-display tabular-nums w-4 text-right flex-shrink-0">{n}</span>
                   <div>
                     <h3 className="text-white font-semibold">{t(`process.step${n}.title`)}</h3>
                     <p className="text-sm text-gray-400 leading-relaxed">{t(`process.step${n}.description`)}</p>
@@ -149,9 +149,9 @@ const ServiceDetail: React.FC<{ page: ServicePage }> = ({ page }) => {
               <span>{t('finalcta.cta')}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            {!page.priceList && (
+            {page.auditLabel && (
               <Link to={PATHS.audit} className="btn-outline justify-center rounded-md" style={{ display: 'flex', alignItems: 'center' }}>
-                <span>{t('hero.cta.start')}</span>
+                <span>{page.auditLabel}</span>
               </Link>
             )}
           </div>

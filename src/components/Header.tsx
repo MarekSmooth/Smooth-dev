@@ -5,6 +5,7 @@ import { Plus, Facebook, Instagram } from 'lucide-react';
 import Logo from './Logo';
 import { t } from '../i18n/texts';
 import { EASE_OUT } from '../lib/motion';
+import { PATHS } from '../routes';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,11 +28,11 @@ const Header: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navigationItems = [
-    { path: '/', label: t('nav.home') },
-    { path: '/sluzby', label: t('nav.services') },
-    { path: '/audit-webu', label: t('nav.audit') },
-    { path: '/o-nas', label: t('nav.about') },
-    { path: '/realizace', label: t('nav.made') },
+    { path: PATHS.home, label: t('nav.home') },
+    { path: PATHS.services, label: t('nav.services') },
+    { path: PATHS.audit, label: t('nav.audit') },
+    { path: PATHS.about, label: t('nav.about') },
+    { path: PATHS.work, label: t('nav.made') },
   ];
 
   const isActivePath = (path: string) => location.pathname === path;

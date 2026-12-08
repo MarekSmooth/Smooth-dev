@@ -26,7 +26,7 @@ const webSkills = [
   'Webdesign a UI/UX',
   'E-shopy na platformě Shoptet',
   'SEO optimalizace',
-  'Systémy na míru, AI-assisted vývoj',
+  'Systémy na míru, vývoj s pomocí AI',
   'DNS, webhosting a serverová správa',
 ];
 
@@ -50,8 +50,8 @@ interface MarekProject {
 const projects: MarekProject[] = [
   {
     title: 'Smooth Development',
-    description: 'Digitální agentura zaměřená na výkon, čistý design a dlouhodobou spolehlivost.',
-    tags: ['Agentura', 'Web & Brand'],
+    description: 'Weby, e-shopy, systémy na míru a IT servis pro firmy a živnostníky.',
+    tags: ['Moje firma', 'Web a značka'],
     tagColor: 'bg-violet-500/15 text-violet-300 border-violet-500/20',
     url: 'https://smooth-development.com',
     image: '/portfolio/sd',
@@ -59,7 +59,7 @@ const projects: MarekProject[] = [
   {
     title: 'MN Shine Detailing',
     description: 'Web pro auto detailing studio u Brna.',
-    tags: ['Auto Detailing', 'Webdesign'],
+    tags: ['Autodetailing', 'Webdesign'],
     tagColor: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/20',
     url: 'https://mnshine.cz',
     image: '/portfolio/mnshine',
@@ -83,7 +83,7 @@ const projects: MarekProject[] = [
   {
     title: 'AQMS',
     description: 'Vlastní webový systém pro evidenci neshod, nápravná opatření a interaktivní 8D reporty s automatickým generováním výstupů.',
-    tags: ['Quality Systems', 'Ve vývoji'],
+    tags: ['Řízení kvality', 'Ve vývoji'],
     tagColor: 'bg-amber-500/15 text-amber-300 border-amber-500/20',
     url: null,
     image: '/portfolio/aqms',
@@ -107,8 +107,8 @@ interface TimelineItem {
 
 const timeline: TimelineItem[] = [
   {
-    role: 'Full-stack Web Developer',
-    company: 'Freelance',
+    role: 'Full-stack vývojář webů',
+    company: 'Na volné noze — Smooth Development',
     period: '05/2025 – dosud',
     description: 'Weby a e-shopy na míru, technické SEO a vývoj vlastního systému AQMS pro řízení kvality a neshod.',
   },
@@ -251,6 +251,7 @@ const MarekPage: React.FC = () => {
         </div>
       </header>
 
+      <main>
       {/* Hero */}
       <section ref={heroRef} className="min-h-svh flex items-center pt-16 pb-16 relative overflow-hidden">
         <m.div className="orb absolute top-1/4 -left-20 w-[400px] h-[400px] bg-violet-600/20 animate-glow-pulse" style={{ y: orbY1 }} />
@@ -271,7 +272,7 @@ const MarekPage: React.FC = () => {
               <p
                 className="text-lg sm:text-2xl text-gray-300 mb-5 max-w-2xl leading-relaxed font-medium"
               >
-                Full-stack Web Developer & Quality Systems Specialist
+                Full-stack vývojář webů a specialista na řízení kvality
               </p>
 
               <p
@@ -380,7 +381,7 @@ const MarekPage: React.FC = () => {
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                 <Code2 className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 font-display">Web & Development</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 font-display">Weby a vývoj</h3>
               <ul className="space-y-2.5">
                 {webSkills.map((skill) => (
                   <li key={skill} className="flex items-start gap-2.5 text-sm text-gray-300">
@@ -398,7 +399,7 @@ const MarekPage: React.FC = () => {
               <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 font-display">Quality & Systems</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 font-display">Kvalita a systémy</h3>
               <ul className="space-y-2.5">
                 {qualitySkills.map((skill) => (
                   <li key={skill} className="flex items-start gap-2.5 text-sm text-gray-300">
@@ -582,9 +583,26 @@ const MarekPage: React.FC = () => {
             Pojďme spolupracovat
           </h2>
           <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-            Hledáte partnera pro webový projekt nebo digitální řešení? Nebo hledáte zkušeného quality
-            specialistu pro spolupráci? Ozvěte se — rád si o projektu popovídám.
+            Hledáte partnera pro webový projekt nebo digitální řešení? Nebo hledáte zkušeného specialistu
+            na řízení kvality? Ozvěte se — rád si o projektu popovídám.
           </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Link
+              to={PATHS.services}
+              className="btn-gradient group justify-center rounded-md"
+              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+            >
+              <span>Prohlédnout služby</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </Link>
+            <Link
+              to={PATHS.contact}
+              className="btn-outline justify-center rounded-md"
+              style={{ display: 'flex', alignItems: 'center' }}
+            >
+              <span>Kontaktní formulář</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -630,6 +648,7 @@ const MarekPage: React.FC = () => {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer — intentionally minimal, no Smooth Development logo */}
       <footer className="relative px-5 sm:px-6 py-8 border-t border-white/[0.06]">

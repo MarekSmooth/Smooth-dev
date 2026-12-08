@@ -4,6 +4,7 @@ import { m } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Users2, Star, Clock, Shield } from 'lucide-react';
 import { t } from '../i18n/texts';
 import { SPRING_SNAPPY } from '../lib/motion';
+import { PATHS } from '../routes';
 
 
 const About: React.FC = () => {
@@ -62,10 +63,14 @@ const About: React.FC = () => {
               ))}
             </div>
 
-            <div>
-              <Link to="/kontakt" className="btn-gradient group rounded-md inline-flex">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <Link to={PATHS.contact} className="btn-gradient group rounded-md inline-flex self-start">
                 <span>{t('about.cta')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </Link>
+              <Link to={PATHS.marek} className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 hover:text-violet-200">
+                {t('about.more')}
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

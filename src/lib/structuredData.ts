@@ -12,7 +12,26 @@ const AREA_SERVED = [
 // Development work is done remotely for clients anywhere in the country; on-site IT service stays local.
 const AREA_SERVED_REMOTE = [...AREA_SERVED, { '@type': 'Country', name: 'Česká republika' }];
 
+// The LinkedIn profile linked on /marek (slug percent-encoded, as schema.org expects a plain URL).
+const MAREK_LINKEDIN = 'https://www.linkedin.com/in/marek-hladk%C3%BD';
+
+function personMarek(): object {
+  const url = `${SITE_URL}${PATHS.marek}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${url}#person`,
+    name: 'Marek Hladký',
+    jobTitle: 'Vývojář webů a IT specialista',
+    url,
+    image: `${SITE_URL}/personalpage/marek-800.webp`,
+    worksFor: { '@id': BUSINESS_ID },
+    sameAs: [MAREK_LINKEDIN],
+  };
+}
+
 export function structuredDataFor(path: string): object[] {
+  if (path === PATHS.marek) return [personMarek()];
   const page = findServicePage(path);
   if (!page) return [];
   const url = `${SITE_URL}${page.path}`;
